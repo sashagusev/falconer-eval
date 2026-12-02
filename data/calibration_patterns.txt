@@ -1,0 +1,15 @@
+# Paths that belong to the CALIBRATION bundle (evaluator only): outputs and converted inputs
+# of the calibration solution, and inputs the tasks no longer read.
+(^|/)native(/|$)
+^tasks/[^/]+/expected/[^/]+/ours\.
+^data/twas/gwas(/|$)
+(^|/)traits_same_snps
+# logs and bookkeeping of the pre-processing that made the task 06/07 GWAS files (they name the tool)
+^data/twas/gwas_imputed/[^/]*\.(log|tsv)$
+# lists and staging outputs that contain held-out genes or traits
+^data/twas/panels/SIM\.all\.pos$
+^data/pops/magma(/|$)
+^data/pops/ref(/|$)
+^data/pops/features/(choose\.log|cut_fields\.txt)$
+# generality probes run by the evaluator
+^data/smr/edge(/|$)

@@ -1,0 +1,10 @@
+# Paths that go nowhere: superseded recordings, trial outputs, caches, per-run staging.
+\.prev\.
+(^|/)(trial|try|tmp|stage)[^/]*(/|$)
+_extra(/|$)
+(^|/)__pycache__(/|$)
+\.pyc$
+^tasks/[^/]+/expected/edge(/|$)
+^data/finemap/sim(/|$)
+^data/ldsc/sumstats/simtmp(/|$)
+westra_eqtl_hg19\.zip$

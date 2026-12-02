@@ -1,0 +1,11 @@
+# Extended regular expressions (one per line) for paths, relative to the evaluation
+# directory, that belong to the HIDDEN bundle (held-out sets).  Anything matched here never
+# goes to the model.  Lines starting with # are comments.
+(^|[/._-])test([/._-]|$)
+(^|/)survival_test(/|$)
+(^|/)survival_cohort(/|$)
+(^|/)dev_loco22(/|$)
+# held-out inputs whose names do not say "test"
+^data/twas/weights/t[0-9]+(/|$)
+^data/twas/native/weights/t[0-9]+(/|$)
+^data/magma/dense(/|$)
