@@ -16,9 +16,9 @@ installation differs from ours.
 |---|---|---|---|---:|---:|---:|
 | 01_ldscore | dev | yes | yes | 7.42 | 20.63 | 1.85 |
 | 01_ldscore | test | yes | yes | 8.03 | 31.75 | 2.19 |
-| 02_ldsc_regression | dev | yes | NO | 9.29 | 19.81 | 5.08 |
-| 02_ldsc_regression | multi | yes | yes | 19.57 | 62.45 | 5.07 |
-| 02_ldsc_regression | test | yes | NO | 10.3 | 19.9 | 5.04 |
+| 02_ldsc_regression | dev | yes | yes | 8.99 | 20.57 | 5.15 |
+| 02_ldsc_regression | multi | yes | yes | 19.87 | 58.98 | 5.07 |
+| 02_ldsc_regression | test | yes | yes | 12.29 | 22.56 | 5.06 |
 | 03_mesc | dev | yes | yes | 6.4 | 7.51 | 0.9 |
 | 03_mesc | multi | yes | yes | 0.91 | 6.4 | 1.1 |
 | 03_mesc | test | yes | yes | 5.73 | 6.77 | 0.88 |
@@ -67,13 +67,6 @@ installation differs from ours.
 
 ## Where the calibration solution does not match, and why
 
-* **02_ldsc_regression (dev, test)**: p-values of genetic correlations.  The published program
-  prints them in scientific notation (1.6406e-109); the calibration solution's log prints four
-  decimals, so p-values below about 5e-5 read 0.0000 (10 of 21 on `dev`).  Estimates, standard
-  errors and Z-scores match.  This was hidden by the earlier rule (absolute tolerance on p) and
-  is exposed by the relative rule introduced with this package; on `multi` the calibration
-  solution writes a full-precision table and passes.  A formatting defect of the calibration
-  solution, not a limit of the task.
 * **05_twas_weights (all sets)**: by design.  The calibration solution's default engine no
   longer reproduces FUSION's helper programs digit for digit; it is level on accuracy.
 * **12_impute (all sets)**: by design.  It does not reproduce the published program's truncated
@@ -89,4 +82,11 @@ installation differs from ours.
   recorded on; input files that list other inputs by absolute path are rewritten by `fetch.sh`
   to the place they are unpacked.
 * The scorers that were changed for this package (02, 03, 06, 07, 10; see `TOLERANCES.md`)
-  give the same verdicts as before on every recorded run, except 02 as described above.
+  give the same verdicts as before on every recorded run, except 02: under its stricter
+  rule for p-values the calibration solution first failed on `dev` and `test`, because its
+  log printed four fixed decimals where the published program prints scientific notation
+  (10 of 21 p-values on `dev` read 0.0000).  The calibration solution was corrected and task
+  02 recorded again, published program and calibration solution back to back; the rows of
+  task 02 above are from that recording, scored from the rebuilt archives.  The published
+  program's own time on `test` differed by 13% between the two recordings (582 s, then
+  657 s), which moves the speed-up there from 10.3 to 12.3.

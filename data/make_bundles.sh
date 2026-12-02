@@ -13,6 +13,9 @@
 #                 SITE_PATTERN  an extended regular expression that matches those paths and host
 #                           names: files that contain a match are rewritten with SANITIZE, and the
 #                           build reports how many text files still match afterwards
+#                 ONLY      with "build": an extended regular expression of top-level directories
+#                           (e.g. tasks/02_ldsc_regression); only their archives are rebuilt and
+#                           their manifest lines replaced (after re-recording one task)
 #
 # A file goes to the first class it matches: excluded, hidden, calibration, else public
 # (exclude_patterns.txt, hidden_patterns.txt, calibration_patterns.txt next to this script;
@@ -43,9 +46,19 @@ for b in public hidden calibration; do awk -F/ -v b=$b '{k=$1"/"$2; if ($1=="tas
 SAN=${SANITIZE:-}; [ -z "$SAN" ] || [ -f "$SAN" ] || { echo "SANITIZE=$SAN not found" >&2; exit 1; }
 SITE=${SITE_PATTERN:-}; [ -z "$SAN" ] || [ -n "$SITE" ] || { echo "SANITIZE needs SITE_PATTERN (a regular expression matching the site's paths and host names)" >&2; exit 1; }
 [ -n "$SITE" ] || SITE='__no_site_pattern__'
+ONLY=${ONLY:-}; STAGE=$OUT/stage${ONLY:+.only}
+[ -z "$ONLY" ] || [ ! -e "$STAGE" ] || { echo "$STAGE exists (left by an earlier partial build): remove it first" >&2; exit 1; }
 for b in public hidden calibration tools; do
-  ST=$OUT/stage/$b; mkdir -p "$ST" "$OUT/$b"; : > "$OUT/MANIFEST.$b.tsv"; : > "$OUT/$b/EVAL_PLACEHOLDER.list"
-  tar cf - -T "$OUT/$b.txt" | tar xf - -C "$ST"
+  ST=$STAGE/$b; mkdir -p "$ST" "$OUT/$b"; LIST=$OUT/$b.txt
+  if [ -n "$ONLY" ]; then
+    LIST=$OUT/$b.only.txt; grep -E "^($ONLY)(/|$)" "$OUT/$b.txt" > "$LIST"
+    [ -s "$LIST" ] || { echo "$b: no files under $ONLY"; continue; }
+    touch "$OUT/MANIFEST.$b.tsv" "$OUT/$b/EVAL_PLACEHOLDER.list"
+    grep -vE "^($ONLY)(/|$)" "$OUT/$b/EVAL_PLACEHOLDER.list" > "$OUT/$b/EVAL_PLACEHOLDER.keep"
+  else
+    : > "$OUT/MANIFEST.$b.tsv"; : > "$OUT/$b/EVAL_PLACEHOLDER.keep"; : > "$OUT/$b/EVAL_PLACEHOLDER.list"
+  fi
+  tar cf - -T "$LIST" | tar xf - -C "$ST"
   if [ -n "$SAN" ]; then ( cd "$ST" || exit 1
     # plain-text files: rewrite in place where a site string occurs; gzip text: the same through zcat
     find . -type f ! -name '*.gz' -size -200M -print0 | xargs -0 -r grep -IlE "$SITE" 2>/dev/null | while read -r f; do sed -E -i -f "$SAN" "$f"; done
@@ -53,12 +66,16 @@ for b in public hidden calibration tools; do
       zcat "$f" | sed -E -f "$SAN" | gzip -n > "$f.tmp" && mv "$f.tmp" "$f"; done
     # the first column of the analysis lists of task 13 names the calibration solution's converted files
     for f in data/smr/*/analyses.tsv; do [ -f "$f" ] && awk -F'\t' 'BEGIN{OFS="\t"} /^#/{print; next} {$3="-"; print}' "$f" > "$f.tmp" && mv "$f.tmp" "$f"; done
-    grep -rIl '__EVAL__' data 2>/dev/null | sed 's#^\./##' > "$OUT/$b/EVAL_PLACEHOLDER.list" ) ; fi
+    { cat "$OUT/$b/EVAL_PLACEHOLDER.keep"; grep -rIl '__EVAL__' data 2>/dev/null | sed 's#^\./##'; } | sort -u > "$OUT/$b/EVAL_PLACEHOLDER.list" ) ; fi
+  rm -f "$OUT/$b/EVAL_PLACEHOLDER.keep"
   left=$( cd "$ST" && grep -rIlE "$SITE" . 2>/dev/null | wc -l )
-  for top in $(cut -d/ -f1-2 "$OUT/$b.txt" | sort -u); do
+  for top in $(cut -d/ -f1-2 "$LIST" | sort -u); do
     name=$(echo "$top" | tr '/' '_')
     tar czf "$OUT/$b/$name.tar.gz" -C "$ST" "$top"
-    printf "%s\t%s\t%s\t%s\n" "$name.tar.gz" "$(stat -c %s "$OUT/$b/$name.tar.gz")" "$(sha256sum "$OUT/$b/$name.tar.gz" | cut -d' ' -f1)" "$(grep -cE "^$top(/|$)" "$OUT/$b.txt")" >> "$OUT/MANIFEST.$b.tsv"
+    line=$(printf "%s\t%s\t%s\t%s" "$name.tar.gz" "$(stat -c %s "$OUT/$b/$name.tar.gz")" "$(sha256sum "$OUT/$b/$name.tar.gz" | cut -d' ' -f1)" "$(grep -cE "^$top(/|$)" "$OUT/$b.txt")")
+    # replace the archive's manifest line in place, or append it
+    awk -F'\t' -v n="$name.tar.gz" -v l="$line" '$1==n{print l; d=1; next} {print} END{if(!d) print l}' "$OUT/MANIFEST.$b.tsv" > "$OUT/MANIFEST.$b.tmp" && mv "$OUT/MANIFEST.$b.tmp" "$OUT/MANIFEST.$b.tsv"
   done
+  [ -f "$OUT/$b/MANIFEST.tsv" ] && cp "$OUT/MANIFEST.$b.tsv" "$OUT/$b/MANIFEST.tsv"     # the copy next to the archives
   echo "$b: $(wc -l < "$OUT/MANIFEST.$b.tsv") archives, $(du -sh "$OUT/$b" | cut -f1); text files still naming the recording site: $left"
 done

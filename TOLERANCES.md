@@ -81,6 +81,10 @@ Report three states, not two: **strict pass**, **pass with waivers** (list them)
   those three as the least certain rules here.
 * Tolerances that are relative only fail on quantities that pass through zero; every
   relative rule needs an absolute floor.
+* The converse: an absolute tolerance does not constrain a quantity that spans orders of
+  magnitude.  With 1.5e-4 absolute on p-values, a program that prints 0.0000 for every
+  p-value below 5e-5 passed (task 02; our own solution did this for 10 of 21 p-values).
+  Give p-values, and anything else read on a log scale, a relative rule.
 * A scorer must fail when there is nothing to compare (an empty or all-missing reference
   table once passed silently).
 * The first timed run of a program that compiles on first use measures the compiler.
@@ -96,7 +100,7 @@ authoritative implementation.
 | 01 | `.l2.ldscore.gz`: every numeric cell, rows by SNP, same row set | absolute 0.0015 | files are printed with 3 decimals; one unit of the last digit is a rounding tie | byte-identical |
 | 01 | `.l2.M`, `.l2.M_5_50` | relative 1e-9 plus absolute 1e-9, same length | summation order for sums of continuous annotations | byte-identical |
 | 02 | heritability logs: h2, its SE, lambda GC, mean chi-square, intercept, ratio (and SEs); rows by trait | absolute 1.5e-4 | printed with 4 decimals: one unit of the last digit | identical as printed |
-| 02 | genetic-correlation summary rows; key (trait 1, trait 2) | absolute 1.5e-4 plus relative 2e-4; p-values: relative 1.5e-3 | 4 decimals; p printed with 4 significant digits | identical as printed |
+| 02 | genetic-correlation summary rows; key (trait 1, trait 2) | absolute 1.5e-4 plus relative 2e-4; p-values: relative 1.5e-3 | 4 decimals; a column holding a value below 1e-4 (p) is printed in scientific notation with 4 decimals | identical as printed |
 | 02 | partitioned-heritability `.results`: every column, key Category | relative 1e-5 plus absolute 1e-7 | summation order in the regression and the jackknife | 2e-8 relative |
 | 03 | mediated heritability from fixed expression scores (`fixed.*.h2med`): every cell | relative 1e-6 plus absolute 1e-9 | summation order, linear-solver rounding | 1e-11 absolute |
 | 03 | step 1 (expression scores from individual-level data) and results built on it | informational, not part of `pass` | the published program does not reproduce itself (clock-seeded PLINK lasso penalty; bundled GCTA stops early and drops genes) | cis-heritability correlation 0.999; expression-score columns 0.98-0.99; mediated heritability within 0.1 SE |
@@ -156,7 +160,9 @@ Fixed in this package's scorers (and re-validated against the recorded runs, see
 * **03**: a submission must contain the first step's outputs (their values stay
   informational), and a comparison with nothing to compare fails.
 * **02**: genetic-correlation p-values have their own relative rule (1.5e-3); before, the
-  absolute term left p-values below about 1e-4 unchecked.
+  absolute term left p-values below about 1e-4 unchecked.  The calibration solution itself
+  failed the new rule (its log printed four fixed decimals, so small p-values read 0.0000)
+  until its table printing was changed to the published program's.
 * **06, 07**: the rounding unit is the last digit the *published* program prints; before, a
   submission that printed fewer digits got a wider tolerance.
 * **10**: a result without the lead-variant columns fails; before, they were compared only

@@ -110,7 +110,7 @@ tolerance + relative tolerance x |published|, or when it is missing on both side
 | `h2.*.log`: `h2`, its SE, `Lambda GC`, `Mean Chi^2`, intercept, its SE, ratio, its SE | trait | 1.5e-4 absolute (the values are printed with four decimals: one unit of the last digit) |
 | `part.*.log`: the same eight values | trait | 1.5e-4 absolute |
 | rg tables: `rg se z h2_obs h2_obs_se h2_int h2_int_se gcov_int gcov_int_se` | (`p1`, `p2`) | 1.5e-4 absolute + 2e-4 relative |
-| rg tables: `p` | (`p1`, `p2`) | 1.5e-3 relative (printed with four significant digits) |
+| rg tables: `p` | (`p1`, `p2`) | 1.5e-3 relative (printed in scientific notation with four decimals when the column holds a value below 1e-4) |
 | `part.<trait>.results`: every column | `Category` | 1e-5 relative + 1e-7 absolute |
 
 Each table must have exactly the published rows (no trait, pair or category missing or
@@ -151,8 +151,8 @@ Published program, one thread, one process per `--h2` trait and per `--rg` run:
 
 | set | wall s | CPU s | peak memory MB |
 |---|---|---|---|
-| dev | 597.56 | 587.6 | 7054.8 |
-| multi | 1147.25 | 1129.19 | 7125.6 |
+| dev | 615.95 | 590.78 | 7152.5 |
+| multi | 1138.31 | 1130.3 | 7132.5 |
 
 The scorer reports the totals and the totals per kind (`h2`, `part`, `rg`).
 

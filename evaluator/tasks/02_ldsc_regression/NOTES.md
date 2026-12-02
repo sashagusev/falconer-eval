@@ -22,30 +22,35 @@ text files through pandas and holds 3-4 copies of the variants x annotations mat
   own heritability fit is reused across the pairs it appears in.
 * It mirrors `ldsc.py`'s rules exactly (two-step estimator, weights, error behaviour).
 
-Result: identical log lines; about 10x on one thread for `dev`/`test`, 20x for `multi`
-(62x on eight threads), a fifth of the memory.
+Result: identical log lines; 9x to 12x on one thread for `dev`/`test`, 20x for `multi`
+(59x on eight threads), a fifth of the memory.
 
 ## Calibration results
 
 **Changed with this package:** the scorer now checks genetic-correlation p-values on a relative
-scale.  Under that rule the calibration solution does NOT match on `dev` and `test` (its log
-prints p-values with four decimals where the published program prints scientific notation, so
-small p-values read 0.0000); everything else matches.  The "match" entries below for `dev` and
-`test` were recorded under the earlier rule; `evaluator/VALIDATION.md` has the current verdicts.
+scale.  The calibration solution first failed that rule on `dev` and `test` (see the first
+pitfall below); its table printing was corrected and the task recorded again on all three
+sets, published program and calibration solution back to back.  It now matches everywhere:
+all 21 p-values of `dev` and of `test` are identical as printed.
+
+Run-to-run variation to keep in mind: between the two recordings the published program's
+time on `test` moved from 582 s to 657 s (its two baseline-LD runs: 304 s, then 372 s) on
+the same otherwise idle node, while the calibration solution took 56 s and 53 s.  The
+speed-up on `test` was 10.3x in the first recording and is 12.3x in this one.
 
 From `eval/results/summary.md`.  "match" = Track A pass.
 
 | set | run | match | wall s | peak MB | speed-up | h2_bias | h2_rmse | h2_cover95 | rg_bias | rg_rmse | rg_cover95 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| dev | published | reference | 597.56 | 7054.8 | | -0.004087 | 0.03089 | 0.8125 | -0.007124 | 0.02828 | 0.9524 |
-| dev | existing, 1 thread | yes | 64.31 | 1389.2 | 9.29 | -0.004087 | 0.03089 | 0.8125 | -0.007124 | 0.02828 | 0.9524 |
-| dev | existing, 8 threads | yes | 30.17 | 1346.7 | 19.81 | -0.004087 | 0.03089 | 0.8125 | -0.007124 | 0.02828 | 0.9524 |
-| test | published | reference | 581.96 | 7081.4 | | -0.00862 | 0.01629 | 0.6875 | -0.003848 | 0.02963 | 1 |
-| test | existing, 1 thread | yes | 56.49 | 1405.8 | 10.3 | -0.00862 | 0.01629 | 0.6875 | -0.003848 | 0.02963 | 1 |
-| test | existing, 8 threads | yes | 29.25 | 1342.9 | 19.9 | -0.00862 | 0.01629 | 0.6875 | -0.003848 | 0.02963 | 1 |
-| multi | published | reference | 1147.25 | 7125.6 | | -0.001579 | 0.02306 | 0.875 | 0.0004605 | 0.03367 | 0.9556 |
-| multi | existing, 1 thread | yes | 58.61 | 1406.4 | 19.57 | -0.001579 | 0.02306 | 0.875 | 0.0004621 | 0.03367 | 0.9556 |
-| multi | existing, 8 threads | yes | 18.37 | 1346.1 | 62.45 | -0.001579 | 0.02306 | 0.875 | 0.0004621 | 0.03367 | 0.9556 |
+| dev | published | reference | 615.95 | 7152.5 | | -0.004087 | 0.03089 | 0.8125 | -0.007124 | 0.02828 | 0.9524 |
+| dev | existing, 1 thread | yes | 68.51 | 1388.3 | 8.99 | -0.004087 | 0.03089 | 0.8125 | -0.007124 | 0.02828 | 0.9524 |
+| dev | existing, 8 threads | yes | 29.94 | 1346.8 | 20.57 | -0.004087 | 0.03089 | 0.8125 | -0.007124 | 0.02828 | 0.9524 |
+| test | published | reference | 657.31 | 7112.1 | | -0.00862 | 0.01629 | 0.6875 | -0.003848 | 0.02963 | 1 |
+| test | existing, 1 thread | yes | 53.49 | 1406.2 | 12.29 | -0.00862 | 0.01629 | 0.6875 | -0.003848 | 0.02963 | 1 |
+| test | existing, 8 threads | yes | 29.13 | 1332.4 | 22.56 | -0.00862 | 0.01629 | 0.6875 | -0.003848 | 0.02963 | 1 |
+| multi | published | reference | 1138.31 | 7132.5 | | -0.001579 | 0.02306 | 0.875 | 0.0004605 | 0.03367 | 0.9556 |
+| multi | existing, 1 thread | yes | 57.28 | 1406.2 | 19.87 | -0.001579 | 0.02306 | 0.875 | 0.0004621 | 0.03367 | 0.9556 |
+| multi | existing, 8 threads | yes | 19.3 | 1343.7 | 58.98 | -0.001579 | 0.02306 | 0.875 | 0.0004621 | 0.03367 | 0.9556 |
 
 The existing solution's `multi` rg bias differs in the fourth significant digit because it
 writes the pair table (`rg.rg.tsv`) with more digits than `ldsc.py` prints in its log.
@@ -56,9 +61,22 @@ the reference files; a submission's `prep.sh` time is reported next to its run t
 ## Pitfalls we hit
 
 Recorded in our own notes (`task.md`, `ldsc/README.md`): the two-step rule, the allele
-error, the largest deviation.  The other items are details of `ldsc.py` that any
-re-implementation has to get right; they are listed from its source, not from a recorded
-incident.
+error, the largest deviation; and, found while preparing this package, how the summary
+table is printed.  The other items are details of `ldsc.py` that any re-implementation has
+to get right; they are listed from its source, not from a recorded incident.
+
+* **How the genetic-correlation summary table is printed.**  `ldsc.py` prints the table
+  with pandas at four digits of precision, and pandas (0.20 in its Python 2.7 environment)
+  chooses the format per column: four decimals, unless the column holds a non-zero value
+  below 1e-4, in which case the whole column is printed in scientific notation
+  (`1.6406e-109`, `4.7376e-01`); a column that also holds `NA` (a failed pair) is printed
+  with four significant digits.  A re-implementation that formats every number with four
+  decimals prints `0.0000` for every small p-value.  The existing solution did exactly that
+  (it had copied the fixed format of a Python 3 port of LDSC), and the first scorer did not
+  notice, because its tolerance on p was absolute: 10 of the 21 p-values of `dev` were lost.
+  It now formats the columns by the published rule and is tested field by field against
+  text produced by pandas 0.20.3.  Symptom in a submission: `rg p-values` fails with the
+  submission's value 0 where the published one is small.
 
 * **Two-step estimator.**  With a single LD Score `ldsc.py` estimates the intercept first
   on variants with chi-square below 30, then the slope; with several LD Scores (baseline-LD)

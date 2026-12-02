@@ -44,6 +44,13 @@ data/make_bundles.sh /path/to/eval /path/to/bundles build     # archives + manif
 data/upload.sh /path/to/bundles s3://<bucket>/<prefix>
 ```
 
+After recording one task again, rebuild only its archives (the other archives and their
+checksums stay as they are):
+
+```bash
+ONLY=tasks/02_ldsc_regression data/make_bundles.sh /path/to/eval /path/to/bundles build
+```
+
 ## Where the data come from
 
 All inputs are public or simulated: 1000 Genomes Project genotypes (the European reference
@@ -64,4 +71,5 @@ contain the set name); `selfcheck.sh` looks in both places.
 ## Status
 
 Bundles built and validated (`evaluator/VALIDATION.md`): 85 archives, 8.35 GB
-(public 3.73 GB, hidden 2.82 GB, calibration 1.52 GB, tools 0.29 GB).  Uploaded: no.
+(public 3.73 GB, hidden 2.82 GB, calibration 1.52 GB, tools 0.29 GB).  The three archives
+of task 02 were rebuilt on 2026-12-02 after that task was recorded again.  Uploaded: no.

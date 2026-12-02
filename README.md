@@ -165,6 +165,6 @@ accurately).  The tasks' notes list others.
 * The published programs' run times are tied to one machine (see above).
 * Tasks 03, 05, 12 and 14 have parts where even the calibration solution does not match
   the published program (by design, or because the published program is imprecise there);
-  their notes say which parts are scored and which are informational.  On task 02 it fails
-  one rule for a formatting reason.  `evaluator/VALIDATION.md` lists the current verdict of
-  every recorded run; run `evaluator/bin/selfcheck.sh` after installing to reproduce it.
+  their notes say which parts are scored and which are informational.
+  `evaluator/VALIDATION.md` lists the current verdict of every recorded run; run
+  `evaluator/bin/selfcheck.sh` after installing to reproduce it.
