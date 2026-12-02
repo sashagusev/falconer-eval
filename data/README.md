@@ -71,5 +71,7 @@ contain the set name); `selfcheck.sh` looks in both places.
 ## Status
 
 Bundles built and validated (`evaluator/VALIDATION.md`): 85 archives, 8.35 GB
-(public 3.73 GB, hidden 2.82 GB, calibration 1.52 GB, tools 0.29 GB).  The three archives
-of task 02 were rebuilt on 2026-12-02 after that task was recorded again.  Uploaded: no.
+(public 3.73 GB, hidden 2.82 GB, calibration 1.52 GB, tools 0.29 GB).  All task archives
+were rebuilt on 2026-12-02 (task 02 recorded again; `score.json` of every run written with
+the current scoring rules; empty `score.err` files left out); the data and tools archives
+are as first built.  Uploaded: no.

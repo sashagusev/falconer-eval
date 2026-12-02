@@ -80,7 +80,7 @@ if not MULTI:
             z = pd.to_numeric(got['TWAS.Z'].get(r.ID, np.nan), errors='coerce')
             p = pd.to_numeric(got['TWAS.P'].get(r.ID, np.nan), errors='coerce')
             rows.append((t, r.ID, 'causal' if r.ID in cgenes else ('far' if d > FAR else 'near'), z, p))
-        for g in cgenes - set(panel.ID):
+        for g in sorted(cgenes - set(panel.ID)):      # sorted: a set's order differs from run to run
             rows.append((t, g, 'causal_not_in_panel', np.nan, np.nan))
     d = pd.DataFrame(rows, columns=['trait', 'gene', 'cls', 'z', 'p'])
     d['sig'] = d.p < thr

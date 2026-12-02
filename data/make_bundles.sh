@@ -79,3 +79,5 @@ for b in public hidden calibration tools; do
   [ -f "$OUT/$b/MANIFEST.tsv" ] && cp "$OUT/MANIFEST.$b.tsv" "$OUT/$b/MANIFEST.tsv"     # the copy next to the archives
   echo "$b: $(wc -l < "$OUT/MANIFEST.$b.tsv") archives, $(du -sh "$OUT/$b" | cut -f1); text files still naming the recording site: $left"
 done
+# a partial build leaves no staging tree behind (the next one refuses to start if it finds one)
+if [ -n "$ONLY" ] && [ -d "$OUT/stage.only" ]; then rm -rf "$OUT/stage.only"; fi

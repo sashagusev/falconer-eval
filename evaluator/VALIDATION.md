@@ -36,9 +36,9 @@ installation differs from ours.
 | 07_focus | test | yes | yes | 12.61 | 12.64 | 0.84 |
 | 08_greml | dev | yes | yes | 1.59 | 6.9 | 0.56 |
 | 08_greml | multi | yes | yes | 15.51 | 22.28 | 0.92 |
-| 08_greml | survival_cohort | no rule | no rule | 18.5 | 23.78 |  |
-| 08_greml | survival_dev | no rule | no rule | 27.33 | 32.6 |  |
-| 08_greml | survival_test | no rule | no rule | 24.79 | 31.3 |  |
+| 08_greml | survival_cohort | no rule | no rule | 18.5 | 23.78 | 3.56 |
+| 08_greml | survival_dev | no rule | no rule | 27.33 | 32.6 | 3.45 |
+| 08_greml | survival_test | no rule | no rule | 24.79 | 31.3 | 3.73 |
 | 08_greml | test | yes | yes | 1.23 | 6.25 | 0.58 |
 | 09_susie | dev | yes | yes | 33.93 | 41.6 | 22.25 |
 | 09_susie | multi | yes | yes | 32.29 | 63.72 | 5.92 |
@@ -63,7 +63,8 @@ installation differs from ours.
 | 15_pops | multi | yes | yes | 16.61 | 48.16 | 3.45 |
 | 15_pops | test | yes | yes | 21.96 | 43.67 | 5.4 |
 
-144 scored runs (48 task-set pairs); no scorer stopped with an error.
+144 scored runs (48 task-set pairs); no scorer stopped with an error.  Last run on
+2026-12-02, after every task archive was rebuilt (see "Other checks made").
 
 ## Where the calibration solution does not match, and why
 
@@ -81,6 +82,10 @@ installation differs from ours.
 * No text file in any bundle contains a path or host name of the machine the runs were
   recorded on; input files that list other inputs by absolute path are rewritten by `fetch.sh`
   to the place they are unpacked.
+* The `score.json` files shipped in the bundles were written with the current rules: all
+  recorded runs of the tasks whose scorers changed were scored again, every task archive was
+  rebuilt (the data archives were not touched), and the task files in the archives were
+  compared with the judging and calibration copies that this record was computed from.
 * The scorers that were changed for this package (02, 03, 06, 07, 10; see `TOLERANCES.md`)
   give the same verdicts as before on every recorded run, except 02: under its stricter
   rule for p-values the calibration solution first failed on `dev` and `test`, because its

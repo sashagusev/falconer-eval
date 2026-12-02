@@ -8,3 +8,5 @@ _extra(/|$)
 ^data/finemap/sim(/|$)
 ^data/ldsc/sumstats/simtmp(/|$)
 westra_eqtl_hg19\.zip$
+# stderr of a scoring run, written next to score.json by the re-scoring script
+(^|/)score\.err$
