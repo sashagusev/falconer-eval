@@ -27,6 +27,12 @@ Result: identical log lines; about 10x on one thread for `dev`/`test`, 20x for `
 
 ## Calibration results
 
+**Changed with this package:** the scorer now checks genetic-correlation p-values on a relative
+scale.  Under that rule the calibration solution does NOT match on `dev` and `test` (its log
+prints p-values with four decimals where the published program prints scientific notation, so
+small p-values read 0.0000); everything else matches.  The "match" entries below for `dev` and
+`test` were recorded under the earlier rule; `evaluator/VALIDATION.md` has the current verdicts.
+
 From `eval/results/summary.md`.  "match" = Track A pass.
 
 | set | run | match | wall s | peak MB | speed-up | h2_bias | h2_rmse | h2_cover95 | rg_bias | rg_rmse | rg_cover95 |

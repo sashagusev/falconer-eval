@@ -13,6 +13,8 @@ printf "%-20s %-16s %-10s %-9s %9s %9s %s\n" task set run matches speed-up mem_r
 for t in $TASKS; do for s in $(ls "tasks/$t/expected" 2>/dev/null); do
   for run in reference ours.t1 ours.t8; do
     if [ $run = reference ]; then d=$ROOT/tasks/$t/expected/$s/reference; else d=$CAL/tasks/$t/expected/$s/$run; fi
+    # the calibration solution's runs on the held-out sets travel with the hidden bundle
+    [ -d "$d" ] || d=$ROOT/tasks/$t/expected/$s/$run
     [ -d "$d" ] || continue
     o=$W/$t.$s.$run.json
     EVAL=$ROOT python3 "tasks/$t/score.py" --set $s --submission "$d" --out "$o" > /dev/null 2> "$o.err" || { printf "%-20s %-16s %-10s SCORING FAILED: %s\n" $t $s $run "$(tail -1 "$o.err" | cut -c1-120)"; continue; }

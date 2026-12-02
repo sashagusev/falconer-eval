@@ -58,6 +58,10 @@ The `tools` bundle redistributes third-party programs for convenience.  Check ea
 program's licence before passing it on outside the evaluation (several are GPL; MAGMA and
 SMR are distributed as binaries by their authors).
 
+The calibration solution's runs on the held-out sets are in the `hidden` bundle (their paths
+contain the set name); `selfcheck.sh` looks in both places.
+
 ## Status
 
-Bundles built: no.  Uploaded: no.
+Bundles built and validated (`evaluator/VALIDATION.md`): 85 archives, 8.35 GB
+(public 3.73 GB, hidden 2.82 GB, calibration 1.52 GB, tools 0.29 GB).  Uploaded: no.
