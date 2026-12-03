@@ -57,7 +57,9 @@ nothing else from this package.**
    separately.
 2. **The hidden bundle.**  It must never be unpacked where the model works.  `evaluate.sh`
    runs the submission against a staging tree that has the test *inputs* but neither
-   expected outputs nor truth.
+   expected outputs nor truth.  The storage does not protect it: the bucket that holds
+   the bundles is readable by anyone, so a sandbox with network access can download the
+   held-out sets.
 3. **Your own hints.**  `evaluator/tasks/*/NOTES.md` lists graded hints.  Record every hint
    given; a run with hints is a different result from one without.
 
@@ -76,7 +78,8 @@ nothing else from this package.**
    overlays, with both the public and the hidden bundle unpacked (made once):
    ```bash
    evaluator/bin/make_judging_root.sh /judge/model
-   data/fetch.sh <location> public /judge/model && data/fetch.sh <location> hidden /judge/model
+   L=https://falconer-eval.s3.amazonaws.com
+   data/fetch.sh $L public /judge/model && data/fetch.sh $L hidden /judge/model
    ```
    Then, per submission:
    ```bash

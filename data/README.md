@@ -9,18 +9,27 @@ the repository.  They live in object storage as four sets of archives, each with
 | `public` | `<location>/public/` | `model/` | the model under test |
 | `hidden` | `<location>/hidden/` | a private copy of `model/` (on top of `public`) | evaluator only |
 | `calibration` | `<location>/calibration/` | anywhere | evaluator only |
-| `tools` | `<location>/tools/` | `model/tools/` | the model (sources and binaries of the published programs, as benchmarked) |
+| `tools` | `<location>/tools/` | `model/` (the files land in `model/tools/`) | the model (sources and binaries of the published programs, as benchmarked) |
 
-`<location>`: **not uploaded yet** (see the status line at the end of this file).
+`<location>`: `https://falconer-eval.s3.amazonaws.com` (the same files as
+`s3://falconer-eval`, region us-east-1).  The bucket is readable by anyone without an
+account; `fetch.sh` needs only `curl` for the `https://` form.
 
 ```bash
-data/fetch.sh s3://<bucket>/<prefix> public /sandbox/model          # what the model gets
-data/fetch.sh s3://<bucket>/<prefix> public /judge/model            # the judging copy ...
-data/fetch.sh s3://<bucket>/<prefix> hidden /judge/model            # ... plus the held-out sets
+L=https://falconer-eval.s3.amazonaws.com
+data/fetch.sh $L public /sandbox/model          # what the model gets
+data/fetch.sh $L tools  /sandbox/model          # the published programs, into model/tools/ (optional)
+data/fetch.sh $L public /judge/model            # the judging copy ...
+data/fetch.sh $L hidden /judge/model            # ... plus the held-out sets
+S3_OPTS=--no-sign-request data/fetch.sh s3://falconer-eval public /sandbox/model   # same, with the aws client
 ```
 
-Give the `hidden/` and `calibration/` prefixes their own access policy: the credentials used
-inside the model's sandbox must not be able to read them.
+**The whole bucket is public, the `hidden/` and `calibration/` prefixes included.**  Nothing
+in the storage keeps the held-out sets from the model: unpack the public bundle into the
+sandbox before the model starts, and give the sandbox no network access while it works
+(the top-level README requires that anyway).  A model whose training data include this
+bucket may have seen the held-out sets; treat that as the same risk as the public
+calibration solution.
 
 ## What goes where
 
@@ -74,4 +83,7 @@ Bundles built and validated (`evaluator/VALIDATION.md`): 85 archives, 8.35 GB
 (public 3.73 GB, hidden 2.82 GB, calibration 1.52 GB, tools 0.29 GB).  All task archives
 were rebuilt on 2026-12-02 (task 02 recorded again; `score.json` of every run written with
 the current scoring rules; empty `score.err` files left out); the data and tools archives
-are as first built.  Uploaded: no.
+are as first built.  Uploaded to `s3://falconer-eval` on 2026-12-03 (93 objects);
+every archive was then downloaded without credentials and its SHA-256 compared with the
+manifest (85 of 85 identical), and the tools bundle was unpacked with `fetch.sh` through the
+`https://` route.
