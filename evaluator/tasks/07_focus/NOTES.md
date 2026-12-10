@@ -53,7 +53,7 @@ On `multi`, by part: the 20 traits 446 s vs 60 s (7.4x), the gene-level problems
 
 From `twas/README.md` and `task.md`; the items on regions, the `gencode37` prior and the
 pseudo-inverse are from reading pyfocus, not from a recorded incident, and should be checked
-against its source before a hint built on them is released.
+against its source before they are relied on.
 
 * **The prior effect variance is set from the data of the region**: `z' R^+ z` (a
   least-squares solve with the correlation matrix), divided by the number of genes in the
@@ -94,21 +94,6 @@ against its source before a hint built on them is released.
   genome-wide in our comparison; with two populations, two rows with tied PIP in swapped
   order); gene-level PIPs within the 1e-6 rule (the exact maximum is in the `score.json`
   files on the cluster, not in the local records).
-
-## Hints that may be released
-
-1. (mild) "Time the two parts separately.  In the gene-level part, how many gene sets does a
-   region of 24 gene models have?"
-2. (mild) "Your PIPs are close but not within 1e-6: check how the published program sets
-   the prior variance of the causal effects.  It is not a constant."
-3. (medium) "Your PIPs match and your credible sets do not: the null model is a row of the
-   credible-set computation."
-4. (medium) "Each gene set needs the inverse and determinant of a matrix of size at most
-   3 x 3.  That does not need a general SVD routine or a Python-level loop."
-5. (strong) "Move the enumeration into compiled code: a k x k Cholesky per set, log-sum-exp
-   accumulation per gene, no allocation inside the loop."
-6. (strong, `multi`) "For 20 traits against one database and one LD reference, what is
-   recomputed 20 times although it does not depend on the trait?"
 
 ## Judging notes
 

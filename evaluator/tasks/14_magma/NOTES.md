@@ -96,24 +96,6 @@ Read from MAGMA's source and confirmed against the binary; the manual specifies 
   below about 1e-5).  Scorer: `genes_reference_p_below_1e8`,
   `genes_reference_p_at_floor_5e10`, `gene_p_budget.outside_tolerance`, `worst_p`.
 
-## Hints that may be released
-
-1. (mild) Time the three steps of the published run per trait, and within the gene analysis
-   look at which genes take the time on the real study.
-2. (mild) Score the published output against itself and read `genes_reference_p_below_1e8`
-   and `genes_reference_p_at_floor_5e10`: what does MAGMA do for very significant genes?
-3. (medium) The manual does not say which SNPs and eigenvalues are dropped, how `NPARAM` is
-   computed, or when a gene is split into blocks; the source does.  Get `NSNPS` and `NPARAM`
-   identical before looking at p-values.
-4. (medium) The correlations in `.genes.raw` are computed on a subsample of the SNPs of
-   large genes, and one normalisation differs for genes analysed in blocks.  Compare your
-   correlations with the published ones separately for pairs with and without a large gene.
-5. (strong) The tail of a weighted chi-square sum can be integrated accurately at any
-   significance if the path of integration is moved to the saddle point; no simulation is
-   needed.
-6. (strong, many traits) Eigenvalues, blocks, `NPARAM` and gene-gene correlations depend on
-   which SNPs a study reports, not on its statistics.
-
 ## Judging notes
 
 **Two rules were loosened after seeing results.**  The prompt states them neutrally as

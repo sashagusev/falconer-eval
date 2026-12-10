@@ -60,22 +60,6 @@ holds a whole large chromosome as 8-byte numbers will exceed it.
   panel; a `>=` instead of `>` shows as `same.l2.M_5_50: false`.
 * **`--print-snps`** restricts the rows written, not the variants that enter the sums.
 
-## Hints that may be released
-
-1. (mild) "Read how `ldsc.py` decides which variants are in the window of a given variant;
-   it is not only the 1 cM distance."
-2. (mild) "Compare your LD Scores with the published ones for the first and last few
-   hundred variants of the chromosome separately from the middle."
-3. (medium) "The window of a variant depends on the block of 50 variants (`--chunk-size`)
-   it is processed in.  Reproduce the traversal, not the definition in the paper."
-4. (medium) "Most of the published program's time is not in the correlation itself: profile
-   genotype decoding and the annotation products."
-5. (strong) "Genotypes are small integers.  Sums of products of small integers are exact,
-   need no floating point, and vectorise very well; the correlation can be recovered from
-   the integer sum and per-variant means and norms."
-6. (strong) "The annotation matrix is mostly zeros; accumulate only over its non-zero
-   entries."
-
 ## Judging notes
 
 * Nothing here needs judgement in the normal case: the existing solution is byte-identical,

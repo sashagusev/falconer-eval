@@ -100,24 +100,6 @@ All from `twas/README.md` ("Equivalence", "Findings about the original tools").
 * **`--covar`** makes FUSION write `<pheno>.resid` next to the phenotype file, hence the
   copy in `reference.sh`.
 
-## Hints that may be released
-
-1. (mild) "Run the scorer on a second run of `reference.sh` to see which outputs of the
-   published program are reproducible and which are not."
-2. (mild) "Count the processes and temporary files the published program creates per gene."
-3. (medium) "Your cross-validated R2 is off for every model: the folds are drawn with R's
-   random-number generator after `set.seed(1)`; so are `cv.glmnet`'s internal folds, from
-   the same stream."
-4. (medium) "Your `hsq` is off in the third decimal: check how the kinship matrix is
-   standardised (PLINK `--make-grm-bin`), and note that the bundled GCTA does not run to
-   the optimum."
-5. (strong) "glmnet stops early, so only its own sequence of coordinate-descent passes
-   reproduces its coefficients: same mode, same penalty sequence, same warm starts, same
-   stopping rule."
-6. (strong) "Your BLUP weights match but their cross-validated R2 does not: look at which
-   allele PLINK calls A1 in each training fold, and at the scale of the genotypes GEMMA's
-   effects refer to."
-
 ## Judging notes
 
 * **Expect Track B submissions.**  Track A here is the hardest of tasks 01-07 (four external

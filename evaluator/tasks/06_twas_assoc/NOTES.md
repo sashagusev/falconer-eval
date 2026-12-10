@@ -94,21 +94,6 @@ All from `twas/README.md` ("Equivalence", "Findings") and `task.md`.
   vs 2.5e-323; from each side's own tables on a simulated panel: 688 of 703 files agree
   without the 0.5% rule.
 
-## Hints that may be released
-
-1. (mild) "How long does the published program take for one chromosome with zero genes?
-   Start-up and loading are part of its cost."
-2. (mild) "Your tables differ in the last printed digit of a few cells: that is within the
-   rule.  If they differ in format (scientific versus fixed), read R's `format()`."
-3. (medium) "The simulated traits where half of the variants are reported for the other
-   allele are a good test of your allele matching."
-4. (medium) "The denominator w' LD w does not require the LD matrix: think about what
-   X w is, for the reference genotypes X."
-5. (strong) "Nothing about the panel, the reference genotypes or their standardisation
-   depends on the GWAS.  For 50 traits, do all of it once."
-6. (strong) "The `.wgt.RDat` files are ordinary R serialisations: they can be converted
-   once (`prep.sh`) into something that loads instantly."
-
 ## Judging notes
 
 * **Rules loosened after seeing results** (both are in the prompt):

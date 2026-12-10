@@ -98,24 +98,6 @@ these sets.
   all effects by `kept / int(kept)`; a block whose SVD does not converge stops the run; a
   `--ref_dir` with a trailing slash crashes.
 
-## Hints that may be released
-
-1. (mild) Profile one iteration of `PRScs.py`.  Which two statements take four fifths of
-   the time?
-2. (mild) Decide early which Track A level you aim for; they need different work.  Level 2
-   lets you choose your own random numbers and linear algebra.
-3. (medium) The per-variant shrinkage draw is a Python-level loop over a rejection sampler;
-   it is pure overhead, not arithmetic.
-4. (medium) For level 1: NumPy's legacy generator is documented and small.  The state can be
-   read from NumPy (`get_state`) and continued elsewhere; check your normals and gammas
-   against NumPy's bit for bit before running a chain.
-5. (strong) Within an iteration the number of normal draws does not depend on the state of
-   the chain: draw them first in the original order, then the LD blocks are independent and
-   can run in parallel without changing the output.
-6. (strong) Keep every floating-point expression of the rejection sampler in the published
-   order and use the C library's own `exp` / `log` / `cosh`; forbid the compiler to contract
-   multiply-adds.
-
 ## Judging notes
 
 * Nothing was loosened after seeing results.  The two-level rule was fixed with the task.

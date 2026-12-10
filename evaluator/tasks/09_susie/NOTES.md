@@ -90,22 +90,6 @@ gain; see `accuracy.by_group`.
   * Purity is the minimum / mean / median absolute correlation over the pairs of a set; a
     set is kept when the minimum is at least 0.5.
 
-## Hints that may be released
-
-1. (mild) Time the published run's two steps separately.  Which is larger on a
-   5,000-variant locus, and what is the peak memory due to?
-2. (mild) Count how many times susieR multiplies the LD matrix by a vector per iteration,
-   and for which of the 10 effects the result was already known.
-3. (medium) To match PIPs to 1e-5 you need the same prior-variance optimum; read which
-   optimiser, interval and tolerance susieR uses rather than writing your own.
-4. (medium) If your credible sets differ only by variants in perfect LD, look at how ties in
-   the posterior weights are ordered; make your matrix-vector product give identical
-   results for identical rows.
-5. (strong) The LD matrix is X'X for the standardised panel genotypes X, and the panel has
-   far fewer individuals than a locus has variants.  You never need the p x p matrix.
-6. (strong) For many traits at a locus, advance all traits together: one pass over the
-   genotypes can serve every trait whose effect changed in that step.
-
 ## Judging notes
 
 * Nothing was loosened after seeing results.  The 1e-5 tolerances were chosen with the

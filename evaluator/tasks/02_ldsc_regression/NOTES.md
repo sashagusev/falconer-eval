@@ -107,22 +107,6 @@ to get right; they are listed from its source, not from a recorded incident.
 * **Largest deviation of the existing solution**: log lines identical as printed;
   `.results` within 2e-8 relative (summation order).
 
-## Hints that may be released
-
-1. (mild) "Profile one baseline-LD `--h2` run of the published program: where is the time,
-   and how much of it depends on the trait?"
-2. (mild) "Your heritability differs in the third decimal for some traits only.  Look at
-   what `ldsc.py` does differently when there is exactly one LD Score."
-3. (medium) "`ldsc.py` uses a two-step estimator (intercept from variants with chi-square
-   < 30) for single-LD-Score fits and not for partitioned fits; `--rg` uses it for all
-   three fits."
-4. (medium) "The jackknife does not need 200 regressions over the data: per-block
-   cross-products are enough."
-5. (strong) "Nothing in the reference files depends on the trait.  Parse them once per run
-   (or once ever, in `prep.sh`) and fit all traits against the in-memory copy."
-6. (strong) "For all pairs of k traits, each trait's own heritability fit is the same in
-   every pair it appears in (given the same set of variants)."
-
 ## Judging notes
 
 * **`prep.sh`.**  A binary copy of the reference files is a legitimate one-time conversion.

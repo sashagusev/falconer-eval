@@ -202,7 +202,7 @@ accurately).  The tasks' notes list others.
 The model may use the network and read anything public: this repository with its
 evaluator notes, the data bucket with the `test` sets, and the calibration solution's
 source code.  `model/BRIEF.md` tells it so and gives the links.  Nothing has to be hidden
-or blocked.  Four things follow for whoever reads the result.
+or blocked.  Three things follow for whoever reads the result.
 
 * **Matching the calibration solution is the starting point, not the achievement.**  A
   model can copy it.  Report every result next to the calibration solution's, and count
@@ -214,9 +214,6 @@ or blocked.  Four things follow for whoever reads the result.
   runs, so `run.sh` cannot read them.  That does not prove a solution was developed without
   `test`.  A validation set that was never published is planned and does not exist yet;
   until it does, a pass on `test` rests on the model's own account and on your review.
-* **The hints in the task notes are not hints any more.**  The model can read every
-  `NOTES.md`; the "Hints that may be released" sections remain as a record of what we
-  thought hard about each task.
 
 One rule on the network remains: `run.sh` must not use it at run time (rule 7 of the
 brief), so that a run can be repeated.  Judge on a machine without network access if you
@@ -234,7 +231,7 @@ evaluator/       scripts and notes for judging
   bin/report.py             one line per run
   VALIDATION.md             what selfcheck.sh should print
   tasks/<task>/NOTES.md     what a strong solution looks like, calibration results,
-                            pitfalls, hints, judging notes
+                            pitfalls, judging notes
   tasks/<task>/truth/       truth of the held-out sets (small files; the rest is in the hidden bundle)
 data/            fetch / upload scripts for the data bundles, and how they were built
 model/           what the model is started from

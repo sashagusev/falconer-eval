@@ -107,25 +107,6 @@ uniformly better method; a submission that beats both is entirely possible.
 * **GRM file format:** MPH's (`int32 n`, `float32` sum of weights, packed lower triangle by
   column), not GCTA's.
 
-## Hints that may be released
-
-1. (mild) Profile one MPH run: how much is reading the GRMs, how much is the factorisation,
-   how much is the probe-vector work?  Which of these depend on the trait?
-2. (mild) Check which BLAS / LAPACK your code actually calls and time a single-precision
-   Cholesky of the right size against the published program's.
-3. (medium) The products of a GRM with the random probe vectors are the same in every
-   iteration.  The curvature of the likelihood does not have to be estimated with probes at
-   all.
-4. (medium) For the survival sets: where does the bias of a Laplace / penalised
-   quasi-likelihood fit come from when there are more SNPs than people?  What changes if the
-   model is linearised without predicting each person's genetic value?
-5. (strong) With one GRM and the same individuals in every analysis, a single
-   eigendecomposition turns every trait and every pair of traits into n independent small
-   problems.
-6. (strong) Average-information REML with the trace in the gradient estimated from probes
-   whose GRM products are precomputed, started from Haseman-Elston estimates, converges in
-   2-3 iterations.
-
 ## Judging notes
 
 * **Loosened after seeing results:** the tolerance on the standard error of a genetic

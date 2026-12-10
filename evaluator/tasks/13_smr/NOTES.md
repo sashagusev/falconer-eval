@@ -108,23 +108,6 @@ scorer as a `topSNP` text mismatch, an `nsnp_HEIDI` mismatch (both count as
   GitHub behaves like 1.3.1.  Reversing the tie order reproduces some of the 1.4.3 cases
   and breaks others, so 1.4.3's rule is not known.
 
-## Hints that may be released
-
-1. (mild) Check which version your reading of the source corresponds to; the reference is
-   the 1.3.1 binary.
-2. (mild) When a table differs in `topSNP` on a few probes, look for SNPs with exactly equal
-   eQTL z-scores in that probe.
-3. (medium) The HEIDI p-value is an approximation with a specific root search and a specific
-   normal-tail formula; an exact method will not match to 1e-4.  Find `pchisqsum` in the
-   source.
-4. (medium) The default of `--peqtl-heidi` in the binary is not the number in the
-   documentation, and the program converts it to a chi-square threshold in its own way.
-5. (strong) Tie rules: top SNP, the last among values within 1e-6; the 20 HEIDI SNPs, exact
-   ties in favour of the later SNP; pruning removes the SNP that is in more high-LD pairs,
-   the earlier one when equal.
-6. (strong, many traits) Nothing about a probe's top SNP, HEIDI SNPs or their LD depends on
-   the GWAS values, only on which SNPs the GWAS reports.
-
 ## Judging notes
 
 * **Nothing was loosened.**  The tolerances were fixed before any comparison was run, from

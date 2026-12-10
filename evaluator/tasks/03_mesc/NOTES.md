@@ -78,23 +78,6 @@ the given expression scores, so Track B is identical.  The eight-thread peak mem
 * **Defect not exercised here:** with `--gene-sets` MESC pairs genes and bins through the
   iteration order of a Python 2 set (effectively random).  Gene sets are not in the task.
 
-## Hints that may be released
-
-1. (mild) "Count how many processes the published program starts per gene and how long
-   each takes."
-2. (mild) "Step 1 of MESC is not reproducible between two runs of MESC itself.  Find out
-   why before you try to match it digit for digit, and read how step 1 is scored."
-3. (medium) "The two per-gene estimates of step 1 are a REML variance-component fit and a
-   LASSO fit on a few hundred people and variants.  Both can be done in memory in
-   milliseconds."
-4. (medium) "For REML with one variance component, decompose the kinship matrix once; the
-   likelihood then costs O(n) per evaluation."
-5. (strong) "An expression score is an LD Score in which each variant's annotation value is
-   its squared, rescaled eQTL weight, summed over the genes of a bin.  You already have an
-   LD Score routine if you did task 01."
-6. (strong, `multi`) "The LD Scores, weights, frequencies and expression scores are the same
-   for all 200 traits."
-
 ## Judging notes
 
 * **The scorer's `pass` covers step 2 only.**  A submission that skips step 1 (no

@@ -111,21 +111,6 @@ Read from `pops.py`, not from the paper.
   noise floor of "the published answer" and is five orders of magnitude inside the
   tolerances.
 
-## Hints that may be released
-
-1. (mild) Look at `performance.steps` of the published run: how much of the time is the
-   default fits and how much the left-out chromosomes?
-2. (mild) Where does the 7.5 GB go?  Print the shapes of the arrays `pops.py` allocates.
-3. (medium) Each gene is correlated only with the genes just before it on its chromosome.
-   What does that make the covariance matrix, and its Cholesky factor?
-4. (medium) Check what a fold changes in `pops.py` and what it does not: the three
-   `--*_chromosomes` options do not touch the ridge of the error covariance.
-5. (strong) Keep the per-chromosome contributions to every sum of products.  A fit without
-   chromosome c needs "total minus c", not a new pass over the data.
-6. (strong) The leave-one-gene-out error of a ridge fit has a closed form for all penalties
-   from one eigendecomposition of the features x features Gram matrix; use the same lower
-   Cholesky factor for whitening as the published program, or the errors are not the same.
-
 ## Judging notes
 
 * **Nothing was loosened.**  All tolerances were fixed before any comparison was run; the

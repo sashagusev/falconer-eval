@@ -69,19 +69,6 @@ Track A solution only.  Track B is open.
 * **`nsnps`** is the number of variants in the comparison; it is compared like a number with
   tolerance 1e-6 / 1e-5, i.e. must be equal.
 
-## Hints that may be released
-
-1. (mild) Time the three parts of the published run on one locus: `coloc.abf`, `runsusie`,
-   `coloc.susie`.  Where is the time?
-2. (mild) Read `runsusie` in the coloc source: it is not `susie_rss` with default arguments.
-3. (medium) Your work on task 09 applies to the largest part of this task unchanged.
-4. (medium) For two fine-mapped traits, what does one pair of credible sets need beyond the
-   two vectors of per-variant log Bayes factors?  Write the pair statistic for all pairs at
-   once.
-5. (strong) The pair statistic is log-sum-exp of (BF1 + BF2) over variants: for all pairs it
-   is a matrix product of exponentiated, row-shifted Bayes-factor matrices; stack the
-   effects of all traits and one product serves every trait pair.
-
 ## Judging notes
 
 * The simulator of the loci is shipped to the model (`simulate_loci.R`, the same file as in

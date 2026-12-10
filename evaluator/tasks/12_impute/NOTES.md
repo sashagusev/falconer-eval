@@ -104,22 +104,6 @@ RAISS's time includes computing its LD files (24 s for chromosome 22).
 * **Truth exists only for variants a study reported** (20% of them were hidden), so Track B
   says nothing about the panel's other variants.
 
-## Hints that may be released
-
-1. (mild) Read RAISS's LD-generation routine, not only the imputation formula: what exactly
-   is in the LD matrices it reads back?
-2. (mild) Split the published run's time into the LD step and the per-trait runs, and the
-   per-trait run into reading LD, linear algebra and writing.
-3. (medium) The `R2` column of the expected output is not RAISS's `imputation_R2`; see
-   `raiss_io.py collect`.
-4. (medium) Which parts of a window's computation depend on the Z-scores, and which only on
-   the set of measured variants?
-5. (strong, Track B) The panel has 489 people.  The LD of a window is a product of the
-   genotype matrix with itself; the decomposition you need can be taken from a matrix whose
-   size is the number of people, and no LD has to be stored.
-6. (strong, Track B) Compare what RAISS can impute with truncated block-wise LD against the
-   full LD of the window at the same quality threshold.
-
 ## Judging notes
 
 * **Track A has no existing passing solution** (see the story above).  A failure here is the

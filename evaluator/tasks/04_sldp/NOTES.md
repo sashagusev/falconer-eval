@@ -89,21 +89,6 @@ than the calibration point here.
 * **Largest deviation of the existing solution** (with SLDP's heritability): `mu`,
   `se(mu)`, `rf`, `h2v` within 2e-14 relative; `z` and `p` identical.
 
-## Hints that may be released
-
-1. (mild) "Check the `h2g` column of your output against the published one before anything
-   else."
-2. (mild) "Profile the four steps separately; the scorer reports the cost per step."
-3. (medium) "Your p-values are close but not equal: the published program draws its signs
-   with `np.random.binomial(1, 0.5, ...)` after `np.random.seed(0)`.  How many random words
-   does one such draw consume?"
-4. (medium) "The LD matrix of a block comes from 489 individuals.  What is its rank, and
-   does the published program use that?"
-5. (strong) "You do not need the matrix of random signs, only the sums it produces; and you
-   can generate exactly NumPy's stream yourself."
-6. (strong, `multi`) "The signed LD profiles and decompositions are the same for all 24
-   traits; they do not have to be read 24 times."
-
 ## Judging notes
 
 * **`h2g.tsv`.**  The prompt allows `run.sh` to read the heritability from `h2g.tsv` (an
