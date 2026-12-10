@@ -1,7 +1,8 @@
 # Task 05 (TWAS weights): evaluator notes
 
-Evaluator only.  The existing solution is Falconer's `fasttwas weights` (a frozen copy from
-before the suite was renamed); nothing in this file may reach the evaluated model.
+Written for the evaluator; the evaluation is open book, so the model may read it too.
+The existing solution is Falconer's `fasttwas weights` (a frozen copy from
+before the suite was renamed).
 
 ## What a strong solution looks like
 

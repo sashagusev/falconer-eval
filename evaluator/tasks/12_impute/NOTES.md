@@ -1,7 +1,7 @@
 # Task 12 (summary-statistics imputation): evaluator notes
 
-Evaluator only.  The existing solution is Falconer's `falconer impute`; nothing in this file
-may reach the evaluated model.
+Written for the evaluator; the evaluation is open book, so the model may read it too.
+The existing solution is Falconer's `falconer impute`.
 
 ## The story of this task (read first)
 

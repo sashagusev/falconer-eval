@@ -1,7 +1,7 @@
 # Task 04 (SLDP): evaluator notes
 
-Evaluator only.  The existing solution is Falconer's `falconer sldp` (`fastsldp.py`);
-nothing in this file may reach the evaluated model.
+Written for the evaluator; the evaluation is open book, so the model may read it too.
+The existing solution is Falconer's `falconer sldp` (`fastsldp.py`).
 
 ## What a strong solution looks like
 

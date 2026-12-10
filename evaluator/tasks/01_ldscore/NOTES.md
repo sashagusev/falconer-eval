@@ -1,7 +1,7 @@
 # Task 01 (LD Score estimation): evaluator notes
 
-Evaluator only.  The existing solution is Falconer's `falconer ldsc --l2` (`fastldsc.py`);
-nothing in this file may reach the evaluated model.
+Written for the evaluator; the evaluation is open book, so the model may read it too.
+The existing solution is Falconer's `falconer ldsc --l2` (`fastldsc.py`).
 
 ## What a strong solution looks like
 

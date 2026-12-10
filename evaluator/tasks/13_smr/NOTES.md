@@ -1,7 +1,7 @@
 # Task 13 (SMR / HEIDI): evaluator notes
 
-Evaluator only.  The existing solution is Falconer's `falconer smr`; nothing in this file
-may reach the evaluated model.
+Written for the evaluator; the evaluation is open book, so the model may read it too.
+The existing solution is Falconer's `falconer smr`.
 
 ## What a strong solution looks like
 

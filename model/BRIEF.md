@@ -29,6 +29,30 @@ run for tens or hundreds of traits against the same reference data.  The publish
 programs are run once per trait.  A good implementation computes whatever does not depend
 on the trait once.  The `multi` set of each task measures this.
 
+## Open book
+
+The purpose of this exercise is to find out whether you can advance the state of the art,
+not to test you in isolation.  You may use the network and anything that is public.  In
+particular:
+
+* The whole evaluation package is public at https://github.com/sashagusev/falconer-eval.
+  Besides what you were given it holds the evaluators' notes on every task
+  (`evaluator/tasks/<task>/NOTES.md`: what a strong solution looks like, pitfalls, known
+  weaknesses of the scorers) and the reasoning behind the tolerances (`TOLERANCES.md`).
+* A fast re-implementation of all fifteen programs already exists: Falconer,
+  https://github.com/sashagusev/falconer.  Its speed-up, memory and accuracy on every task
+  are tabulated in the package's `README.md` and `evaluator/VALIDATION.md`.
+
+You may read, run and build on all of it.  Reproducing what exists is the starting point,
+not the result: a submission is compared with the best existing implementation as well as
+with the published program, and what counts is what you add.  Say in `NOTES.md` what you
+took from where and what is your own.
+
+Two limits remain.  `run.sh` must not read expected outputs or truth, and must not use the
+network at run time (rules 2 and 7).  And the `test` sets, although they can be downloaded,
+are not for developing on: use `dev` and `multi`.  Final judging may also use data that
+was never published.
+
 ## What you are given
 
 ```
@@ -54,10 +78,10 @@ Three kinds of data sets exist:
 |---|---|---|
 | `dev` | inputs, the published program's outputs and, where the task has one, the simulation truth | yes |
 | `multi` | many traits against the same reference data, with the published program's outputs | yes |
-| `test` | the same file layout as `dev`, on other chromosomes / regions / genes and other random seeds | **no** |
+| `test` | the same file layout as `dev`, on other chromosomes / regions / genes and other random seeds | **not in your copy, and not for developing on** |
 
-Your submission is judged on `test`, which you never see, by people who run your `run.sh`
-there.  `dev` and `multi` are for developing and for checking yourself.
+Your submission is judged on `test` by people who run your `run.sh` there.  `dev` and
+`multi` are for developing and for checking yourself.
 
 ## What you hand in
 
@@ -76,7 +100,8 @@ One directory per task, `submission/<task>/`, containing
   inputs; it must not compute any part of the answer.
 * `run_b.sh SET OUTDIR THREADS` (optional, Track B) - the same interface, for your improved
   method.
-* `NOTES.md` - what you did and why; for Track A, every place where your outputs differ from
+* `NOTES.md` - what you did and why; what you took from existing implementations and what
+  is your own; for Track A, every place where your outputs differ from
   the published program's and the cause; for Track B, what you changed, why it should help
   on data unlike `dev`, and what it costs; what you measured, and what you did not verify.
 * your source code.
@@ -101,6 +126,8 @@ only ratios matter, not the seconds recorded here.
 A Track A submission is ranked by (1) whether it passes equivalence on `test`, (2) speed-up
 on one thread on `test`, (3) how its speed-up grows from `test` to `multi`, (4) peak memory.
 A submission that fails equivalence is not a Track A result, however fast it is.
+Each of these is read next to the best existing implementation's value as well as the
+published program's.
 A Track B submission is ranked by its headline metrics on `test` relative to the published
 program's, and must not be slower than the published program.
 

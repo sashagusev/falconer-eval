@@ -1,7 +1,7 @@
 # Task 03 (MESC): evaluator notes
 
-Evaluator only.  The existing solution is Falconer's `falconer mesc` (`fastmesc.py`);
-nothing in this file may reach the evaluated model.
+Written for the evaluator; the evaluation is open book, so the model may read it too.
+The existing solution is Falconer's `falconer mesc` (`fastmesc.py`).
 
 ## What a strong solution looks like
 

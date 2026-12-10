@@ -7,8 +7,8 @@ the repository.  They live in object storage as four sets of archives, each with
 | bundle | prefix | unpack into | who may read it |
 |---|---|---|---|
 | `public` | `<location>/public/` | `model/` | the model under test |
-| `hidden` | `<location>/hidden/` | a private copy of `model/` (on top of `public`) | evaluator only |
-| `calibration` | `<location>/calibration/` | anywhere | evaluator only |
+| `hidden` | `<location>/hidden/` | the judging copy of `model/` (on top of `public`) | the judging copy |
+| `calibration` | `<location>/calibration/` | anywhere | used with the judging copy |
 | `tools` | `<location>/tools/` | `model/` (the files land in `model/tools/`) | the model (sources and binaries of the published programs, as benchmarked) |
 
 `<location>`: `https://falconer-eval.s3.amazonaws.com` (the same files as
@@ -24,12 +24,10 @@ data/fetch.sh $L hidden /judge/model            # ... plus the held-out sets
 S3_OPTS=--no-sign-request data/fetch.sh s3://falconer-eval public /sandbox/model   # same, with the aws client
 ```
 
-**The whole bucket is public, the `hidden/` and `calibration/` prefixes included.**  Nothing
-in the storage keeps the held-out sets from the model: unpack the public bundle into the
-sandbox before the model starts, and give the sandbox no network access while it works
-(the top-level README requires that anyway).  A model whose training data include this
-bucket may have seen the held-out sets; treat that as the same risk as the public
-calibration solution.
+**The whole bucket is public, the `hidden/` and `calibration/` prefixes included.**  That
+is intended: the evaluation is open book (top-level README).  The held-out sets are kept
+out of the model's working copy so that developing on them is a deliberate act and so that
+a submission's `run.sh` cannot read answers by accident, not because they are secret.
 
 ## What goes where
 

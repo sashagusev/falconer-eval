@@ -1,7 +1,8 @@
 # Task 09 (SuSiE fine-mapping): evaluator notes
 
-Evaluator only.  The existing solution is Falconer's fine-mapping module (`falconer.susie`,
-`finemap.py`); nothing in this file may reach the evaluated model.
+Written for the evaluator; the evaluation is open book, so the model may read it too.
+The existing solution is Falconer's fine-mapping module (`falconer.susie`,
+`finemap.py`).
 
 ## What a strong solution looks like
 
@@ -136,6 +137,8 @@ gain; see `accuracy.by_group`.
   `--bfile 1000G.EUR.QC.6 --seed -999997 --n-loci 6 --prefix chr6`, then
   `--bfile 1000G.EUR.QC.11 --seed -999992 --n-loci 6 --prefix chr11 --append 1`.
   Original seeds of the other sets are in `eval/setup/stage_finemap.sh` of that repository.
+  Under the open-book rules the `test` loci can be downloaded anyway; the shift only
+  keeps a model from making them by accident.
   Residual risk: a model that removes the shift and guesses the original seed of
   chromosome 16 would obtain 6 of the 16 `test` loci.  The `refpanel` loci (chromosome 3)
   and half of the `n3000` loci (chromosome 6) cannot be regenerated from the public bundle;

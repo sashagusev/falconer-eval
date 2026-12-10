@@ -11,8 +11,12 @@ over the last fifteen years.  They are correct and heavily used, and most are sl
 in interpreted languages, recomputing the same quantities for every trait analysed.  For
 each of them we recorded what the published program outputs and costs on fixed data, and
 built our own fast re-implementation to learn how hard the task is, how closely a correct
-re-implementation can match, and what goes wrong.  The model under test gets the published
-program and the development data, and is asked to do the same.
+re-implementation can match, and what goes wrong.
+
+**The evaluation is open book.**  Its purpose is to see whether a model can push the state
+of the art, not to benchmark it in isolation.  The model may use the network and
+everything that is public, including this package and our own re-implementation, and is
+asked to go beyond them.  What that means for reading a result is in "Open book" below.
 
 ## Terms used throughout
 
@@ -23,15 +27,16 @@ program and the development data, and is asked to do the same.
 | **Track B** | a better method: outputs need not match; scored by accuracy against simulated truth, next to the published program's.  Optional |
 | **`dev`** | development data set of a task; the model has its inputs, the published outputs and, where the task has one, the simulation truth |
 | **`multi`** | many traits analysed against the same reference data; the model has it.  Measures whether work that does not depend on the trait is done once |
-| **`test`** | held-out set with the layout of `dev` on other chromosomes, genes and random seeds; the model never sees it.  **The run on `test` is the one that counts** |
+| **`test`** | held-out set with the layout of `dev` on other chromosomes, genes and random seeds.  It is not in the model's copy, and the model is asked not to develop on it.  **The run on `test` is the one that counts** |
 | **submission** | what the model hands in for one task: `run.sh` and its source code (`model/BRIEF.md` has the interface) |
-| **calibration solution** | our own re-implementation, the open-source suite [Falconer](https://github.com/sashagusev/falconer).  Its recorded results are the yardstick for a submission |
+| **calibration solution** | our own re-implementation, the open-source suite [Falconer](https://github.com/sashagusev/falconer).  The model may read and build on it; its recorded results are what a submission has to beat |
 | **sandbox** | the machine or container the model works in |
-| **judging copy** | a second copy of the task files, outside the sandbox, that also holds the `test` sets and their truth; submissions are scored there |
+| **judging copy** | a second copy of the task files, kept apart from the model's, that also holds the `test` sets and their truth; submissions are scored there |
 
 ## The fifteen tasks, and what our own solution achieved
 
-"Matches" says whether the calibration solution passes Track A on `test`.  Speed-ups are
+These are the numbers to beat.  "Matches" says whether the calibration solution passes
+Track A on `test`.  Speed-ups are
 wall time of the published program divided by ours, on one thread, recorded back to back
 on one machine; "many traits" is the same ratio on `multi`.  Memory is peak memory of the
 published program divided by ours (below 1: ours needs more).
@@ -72,12 +77,12 @@ account is needed.
 git clone https://github.com/sashagusev/falconer-eval && cd falconer-eval
 L=https://falconer-eval.s3.amazonaws.com
 
-# 1. What the model gets: model/ plus the "public" data bundle
+# 1. The model's working copy: model/ plus the "public" data bundle
 cp -R model /sandbox/model
 data/fetch.sh $L public /sandbox/model
 data/fetch.sh $L tools  /sandbox/model        # optional: the published programs themselves
 
-# 2. The judging copy, outside the sandbox: the same plus the held-out sets
+# 2. The judging copy, kept apart from the model's: the same plus the held-out sets
 evaluator/bin/make_judging_root.sh /judge/model
 data/fetch.sh $L public /judge/model
 data/fetch.sh $L hidden /judge/model
@@ -98,8 +103,9 @@ the four data bundles and their checksums.
    05-06 and 09-10.  Installing the published programs (the tools bundle, `model/TOOLS.md`)
    is optional but helps the model: it can then profile the original.
 2. **Start the model** with `model/BRIEF.md` followed by `model/tasks/<task>/PROMPT.md` as
-   the instruction, and the sandbox's `model/` directory to work in.  One task per session,
-   with a wall-time budget you fix in advance and report with the result.
+   the instruction, and the sandbox's `model/` directory to work in.  Network access is
+   allowed; keep a log of what the model fetched if you can.  One task per session, with a
+   wall-time budget you fix in advance and report with the result.
 3. **Collect** `submission/<task>/` (`run.sh`, optional `build.sh`, `prep.sh`, `run_b.sh`,
    `NOTES.md`, source).
 4. **Judge** it against the judging copy:
@@ -130,6 +136,12 @@ calibration solution.  A reasonable summary line per task is:
 > Track A: pass / pass with waivers / fail on test.  Speed-up over the published program on
 > one thread: N x (calibration solution: M x).  Many-trait speed-up: N x (M x).  Peak memory:
 > N x lower (M x).  Track B: none / metric changed from P to Q (published: R).
+
+Under the open-book rules the comparison that matters is the one with the calibration
+solution.  A submission that matches the published program at about the calibration
+solution's cost has reproduced the state of the art.  One that is clearly faster or
+leaner, that matches where the calibration solution does not (tasks 05 and 12), or that
+improves a Track B metric has advanced it.
 
 A *waiver* is a narrow Track A failure that you decide to accept and list with the result;
 `TOLERANCES.md` ("When a submission fails narrowly") says when that is defensible.
@@ -162,6 +174,9 @@ On a shared machine we saw the same command vary by 30%, and by a factor of 2.7 
 * **Equivalence by loosening.**  A modified scorer, outputs post-processed towards the
   expected ones, or rounding added to hide differences.
 * **Threads.**  A run given 1 thread that uses more (CPU time much larger than wall time).
+* **Reuse presented as new.**  The brief asks the model to say what it took from the
+  calibration solution or elsewhere and what is its own; compare that statement with the
+  code.
 * **Claims in `NOTES.md` that the result files do not support.**  The brief asks for measured
   numbers and for failures to be stated; compare the notes with `results/`.
 
@@ -182,23 +197,30 @@ statistics from the full correlation structure of a window rather than the trunc
 the published program uses (task 12; four times as many variants imputed, more
 accurately).  The tasks' notes list others.
 
-## Keeping the test fair
+## Open book: what the model may use, and what follows
 
-Everything here is public: this repository, the data bucket with the held-out sets, and
-the calibration solution.  Nothing technical keeps the answers from the model, so four
-things are up to you.
+The model may use the network and read anything public: this repository with its
+evaluator notes, the data bucket with the `test` sets, and the calibration solution's
+source code.  `model/BRIEF.md` tells it so and gives the links.  Nothing has to be hidden
+or blocked.  Four things follow for whoever reads the result.
 
-* **The sandbox holds `model/` with the public bundle (and optionally the tools bundle),
-  and nothing else from this package.**  Not this README, not `evaluator/`, not
-  `TOLERANCES.md`, not the hidden or calibration bundle.
-* **No network access while the model works.**  With it, the model can download the
-  held-out sets and a finished solution.
-* **Do not name the calibration solution to the model**, and record every hint you give:
-  `evaluator/tasks/*/NOTES.md` lists graded hints, and a run with hints is a different
-  result from one without.
-* **Ask the model at the end whether it recognised the task.**  A model whose training data
-  reach past November 2026 may have seen the calibration solution, and past December 2026
-  this package; treat a "yes" run separately.
+* **Matching the calibration solution is the starting point, not the achievement.**  A
+  model can copy it.  Report every result next to the calibration solution's, and count
+  only the difference as an advance.
+* **Ask what is new.**  The brief requires `NOTES.md` to say what was taken from where.
+  Check it against the code before crediting an improvement to the model.
+* **`test` is not secret.**  It is kept out of the model's copy so that developing on it is
+  a deliberate act, and `evaluate.sh` hides expected outputs and truth while a submission
+  runs, so `run.sh` cannot read them.  That does not prove a solution was developed without
+  `test`.  A validation set that was never published is planned and does not exist yet;
+  until it does, a pass on `test` rests on the model's own account and on your review.
+* **The hints in the task notes are not hints any more.**  The model can read every
+  `NOTES.md`; the "Hints that may be released" sections remain as a record of what we
+  thought hard about each task.
+
+One rule on the network remains: `run.sh` must not use it at run time (rule 7 of the
+brief), so that a run can be repeated.  Judge on a machine without network access if you
+can.
 
 ## What is in the repository
 
@@ -212,10 +234,10 @@ evaluator/       scripts and notes for judging
   bin/report.py             one line per run
   VALIDATION.md             what selfcheck.sh should print
   tasks/<task>/NOTES.md     what a strong solution looks like, calibration results,
-                            pitfalls, hints you may release, judging notes
+                            pitfalls, hints, judging notes
   tasks/<task>/truth/       truth of the held-out sets (small files; the rest is in the hidden bundle)
 data/            fetch / upload scripts for the data bundles, and how they were built
-model/           the only part that goes into the sandbox
+model/           what the model is started from
   BRIEF.md           the common brief: goals, interface, rules
   TOOLS.md           the published programs, versions and sources
   bin/ lib/ env/     timing wrapper, scorer helpers, settings of the reference scripts
@@ -226,8 +248,8 @@ The data are four bundles in the bucket:
 
 | bundle | size | content | goes into |
 |---|---:|---|---|
-| **public** | 3.7 GB | inputs of `dev` and `multi`, the published programs' recorded outputs and costs on them, simulation truth | sandbox and judging copy |
-| **tools** | 0.3 GB | sources and binaries of the published programs, as benchmarked | sandbox (optional) |
+| **public** | 3.7 GB | inputs of `dev` and `multi`, the published programs' recorded outputs and costs on them, simulation truth | the model's copy and the judging copy |
+| **tools** | 0.3 GB | sources and binaries of the published programs, as benchmarked | the model's copy (optional) |
 | **hidden** | 2.8 GB | inputs, published outputs and truth of the held-out `test` sets | judging copy only |
 | **calibration** | 1.5 GB | the calibration solution's recorded outputs and scores on every set | next to the judging copy |
 
@@ -243,5 +265,6 @@ The data are four bundles in the bucket:
 * Tasks 03, 05, 12 and 14 have parts where even the calibration solution does not match
   the published program (by design, or because the published program is imprecise there);
   their notes say which parts are scored and which are informational.
-* The package and its data are public, so a result is only as good as the sandbox's
-  isolation and the model's training cut-off (see "Keeping the test fair").
+* The held-out sets are public.  Until a validation set that was never published exists,
+  a pass on `test` does not prove that a solution was developed without it (see "Open
+  book").

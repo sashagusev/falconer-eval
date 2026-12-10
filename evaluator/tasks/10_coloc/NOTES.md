@@ -1,7 +1,8 @@
 # Task 10 (colocalisation): evaluator notes
 
-Evaluator only.  The existing solution is Falconer's fine-mapping module (`falconer.coloc`,
-`falconer.susie`); nothing in this file may reach the evaluated model.
+Written for the evaluator; the evaluation is open book, so the model may read it too.
+The existing solution is Falconer's fine-mapping module (`falconer.coloc`,
+`falconer.susie`).
 
 ## What a strong solution looks like
 

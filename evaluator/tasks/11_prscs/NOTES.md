@@ -1,7 +1,7 @@
 # Task 11 (PRS-CS): evaluator notes
 
-Evaluator only.  The existing solution is Falconer's `falconer prscs` (`fastprscs.py`);
-nothing in this file may reach the evaluated model.
+Written for the evaluator; the evaluation is open book, so the model may read it too.
+The existing solution is Falconer's `falconer prscs` (`fastprscs.py`).
 
 `design.py` in this directory is the full definition of the sets, **including `test`**
 (region, seeds, traits).  The model's copy has the `test` entries removed; `score.py --set

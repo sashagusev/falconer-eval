@@ -1,7 +1,7 @@
 # Task 14 (MAGMA): evaluator notes
 
-Evaluator only.  The existing solution is Falconer's `falconer magma`; nothing in this file
-may reach the evaluated model.
+Written for the evaluator; the evaluation is open book, so the model may read it too.
+The existing solution is Falconer's `falconer magma`.
 
 ## What a strong solution looks like
 
