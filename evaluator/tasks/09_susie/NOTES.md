@@ -124,5 +124,20 @@ gain; see `accuracy.by_group`.
   in one sentence that such groups exist.
 * Performance: compare totals.  `steps.susie.speedup_vs_reference` (LD handed to susieR for
   free) is informational.
-* The simulator (`finemap/sim/simulate_loci.R` in the Falconer repository, and
-  `eval/setup/stage_finemap.sh`) is not shipped to the model.
+* **The simulator is shipped to the model** (`simulate_loci.R` in the task directories of 09
+  and 10, added 2026-12-10): the simulation of `finemap/sim/simulate_loci.R` and the export
+  step of `eval/setup/stage_finemap.sh` of the Falconer repository in one script without
+  the Falconer R package.  The model's copy adds a constant to the seed (`SEED_SHIFT`,
+  1000003), so that an ordinary seed cannot repeat a shipped or held-out locus.  This
+  matters because the panel of chromosome 16 is in the public bundle (task 01 needs it) and
+  the `insample` loci of `test` were made from it.  To regenerate shipped loci give the
+  original seed minus the shift; checked for all of `dev` (68 files identical, data and
+  truth of both tasks):
+  `--bfile 1000G.EUR.QC.6 --seed -999997 --n-loci 6 --prefix chr6`, then
+  `--bfile 1000G.EUR.QC.11 --seed -999992 --n-loci 6 --prefix chr11 --append 1`.
+  Original seeds of the other sets are in `eval/setup/stage_finemap.sh` of that repository.
+  Residual risk: a model that removes the shift and guesses the original seed of
+  chromosome 16 would obtain 6 of the 16 `test` loci.  The `refpanel` loci (chromosome 3)
+  and half of the `n3000` loci (chromosome 6) cannot be regenerated from the public bundle;
+  if a Track B result is much better on the `insample` group of `test` than on `refpanel`
+  (`accuracy.by_group`), look at what the submission was developed on.

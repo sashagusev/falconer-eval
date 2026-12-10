@@ -83,6 +83,9 @@ Track A solution only.  Track B is open.
 
 ## Judging notes
 
+* The simulator of the loci is shipped to the model (`simulate_loci.R`, the same file as in
+  task 09) with a shifted seed; see the judging notes of task 09 for the residual risk and
+  how to regenerate the shipped loci.
 * Nothing was loosened after seeing results.
 * **Scorer gap 1:** `hit1` / `hit2` are compared only when the submission has both columns;
   a submission that omits them is not failed by the code, although the task requires them.

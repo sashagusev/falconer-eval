@@ -64,6 +64,13 @@ that is only part of the individuals whose LD generated the z-scores (mismatched
 matters for `coloc.susie` only), and a panel with more individuals than some loci have
 variants.
 
+`simulate_loci.R` in this directory is the procedure that made the loci and their truth, as
+one self-contained R script (base R and data.table).  You may use it to make more loci, for
+example to check a Track B idea on more data than `dev` has; its header gives the options
+(window size, number of traits, a half panel, a larger mosaic panel) and an example that
+writes a set of your own which `score.py` can read.  Loci you make this way are new ones;
+they do not repeat the loci of `dev`, `multi` or `test`.
+
 ## Required outputs
 
 For every locus, in the output directory (tab separated):
