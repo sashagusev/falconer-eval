@@ -3,8 +3,8 @@
 What the scorers of this package give for the recorded runs, computed from the data bundles
 exactly as an evaluator installs them (`make_judging_root.sh`, `fetch.sh public`, `fetch.sh hidden`,
 calibration bundle unpacked separately; then `evaluator/bin/selfcheck.sh`).  Run the same
-command after installing and compare: any difference in the "matches" columns means the
-installation differs from ours.
+command after installing: it compares its verdicts with ours (`selfcheck.expected.tsv`) and
+ends with `SELF-CHECK PASSED` or with the list of runs that differ.
 
 * **published**: the published program's recorded outputs scored against themselves (must be
   "yes"; "no rule" where the set has no Track A).

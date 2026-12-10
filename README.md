@@ -107,13 +107,11 @@ data/fetch.sh $L public /judge/model
 data/fetch.sh $L hidden /judge/model
 data/fetch.sh $L calibration /judge/calibration      # our own solution's recorded results
 
-# 3. Check the installation: scores every recorded run, one line each
+# 3. Check the installation (about six minutes); the last line must be SELF-CHECK PASSED
 evaluator/bin/selfcheck.sh /judge/model /judge/calibration
 ```
 
-The output of step 3 should agree with `evaluator/VALIDATION.md`; a difference in the
-"matches" columns means the installation differs from ours.  `data/README.md` describes
-the four data bundles and their checksums.
+`data/README.md` describes the four data bundles and their checksums.
 
 The machine the model works on needs 8 or more cores, 32 GB of memory and a C compiler; R
 >= 4.3 if the model is to run the published programs of tasks 05-06 and 09-10.
@@ -136,6 +134,17 @@ The machine the model works on needs 8 or more cores, 32 GB of memory and a C co
    the set but neither the expected outputs nor the truth.  Everything is kept under
    `results/<task>/`.  A submission near Falconer's speed is judged in well under ten
    minutes.
+
+## Checking that things are working
+
+| when | run | what you should see |
+|---|---|---|
+| after installing | `evaluator/bin/selfcheck.sh /judge/model /judge/calibration` | last line `SELF-CHECK PASSED`.  It scores all 144 recorded runs and compares each verdict with ours; on failure it lists the runs that differ |
+| before the first real submission | the two `evaluate.sh` commands in `examples/02_ldsc_regression/README.md` (about 12 minutes, needs network once) | `matches` is `yes` in all six Track A rows, with the accuracy numbers of that file.  This exercises building, running, timing and scoring on your machine; the speed-ups will differ from ours with the hardware |
+| while a model is working | `ROOT=/judge/model RESULTS=check evaluator/bin/evaluate.sh /path/to/submission/<task> <task> dev 1` | one row for `dev` on one thread.  `matches yes` means the submission is on track; `NOT SCORED` or `NO` points to `check/<task>/dev/trackA.t1/run.log` and `score.json` |
+
+If either of the first two fails, the problem is in the package or the installation, not
+in your model: please open an issue with the output.
 
 ## Reading the result
 
