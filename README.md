@@ -49,6 +49,12 @@ nothing else from this package.**
 
 ### Three ways the answer can leak
 
+This package and its data are themselves public (the repository since December 2026, the
+storage bucket since its upload): the evaluator notes, the held-out sets and the
+calibration results can be read by anyone.  Everything below therefore rests on the
+sandbox having no network access, and a model trained after December 2026 may have seen
+all of it.
+
 1. **The calibration solution is public.**  It is an open-source project on GitHub.  Its
    name appears only in evaluator-only files; do not put it in any prompt.  The sandbox
    must have no network access, or at least none to GitHub and to search engines, during a
