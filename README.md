@@ -18,6 +18,39 @@ of the art, not to benchmark it in isolation.  The model may use the network and
 everything that is public, including this package and our own re-implementation, and is
 asked to go beyond them.  What that means for reading a result is in "Open book" below.
 
+## What we are asking you to do
+
+1. **Install the package and check it** ("Quick start").  Most of the time is the 8 GB
+   download.
+2. **Run your model on the tasks**, open book, each with the common brief and the task's
+   prompt ("Running one task").  All fifteen if you can.  If you can only do a few, do 13
+   (the shortest) and one from each of three families: 02, 06 and 09.  How to schedule
+   them is in "Working through all fifteen tasks".
+3. **Judge each submission** with `evaluator/bin/evaluate.sh`, one at a time on an
+   otherwise idle machine.
+4. **Send back the results** (list below).
+5. **Tell us what was wrong or unclear in the package.**  It has been run end to end only
+   by its authors.
+
+What we want to learn, per task: did the model get beyond our own solution, by being
+faster or leaner at the same match with the published program, by matching where ours
+does not, or by a method that is more accurate; and where it fell short, why.
+
+**Please send back, for every task attempted:**
+
+* the model's `submission/<task>/` directory (its code and its `NOTES.md`);
+* `results/<task>/` as `evaluate.sh` wrote it (scores, timings, logs);
+* the one-line summary described under "Reading the result";
+* which model and version, the time and compute budget it was given and what it used, the
+  order or grouping of the tasks, and the machine (cores, memory);
+* the log of what the model fetched from the network, if you kept one.
+
+**Up to you:** which model or models; the budget per task; in series, in parallel or by
+family; whether to ask for Track B (optional; Track A is the required part); whether to
+install the published programs for the model; whether to repeat runs.
+
+Questions and problems: open an issue on this repository.
+
 ## Terms used throughout
 
 | term | meaning |
@@ -104,8 +137,8 @@ the four data bundles and their checksums.
    is optional but helps the model: it can then profile the original.
 2. **Start the model** with `model/BRIEF.md` followed by `model/tasks/<task>/PROMPT.md` as
    the instruction, and the sandbox's `model/` directory to work in.  Network access is
-   allowed; keep a log of what the model fetched if you can.  One task per session, with a
-   wall-time budget you fix in advance and report with the result.
+   allowed; keep a log of what the model fetched if you can.  Fix the time budget for the
+   task in advance and report it with the result.
 3. **Collect** `submission/<task>/` (`run.sh`, optional `build.sh`, `prep.sh`, `run_b.sh`,
    `NOTES.md`, source).
 4. **Judge** it against the judging copy:
@@ -117,6 +150,54 @@ the four data bundles and their checksums.
    scores each run and prints a table.  While the submission runs it sees the inputs of
    the set but neither the expected outputs nor the truth.  Everything is kept under
    `results/<task>/`.
+
+## Working through all fifteen tasks
+
+Every task has its own fixed inputs, and none needs another task's output, so the tasks
+can be done in any order, one after another or side by side.  They are related in method,
+though, and that is what decides how to schedule them.
+
+| family | tasks, in the order that builds up | what carries over |
+|---|---|---|
+| LD Score regression | 01 LD Scores, 02 regression, 03 MESC, 04 SLDP | reading summary statistics and LD Scores, the weighted regression and its block jackknife |
+| Gene expression (TWAS) | 05 weights, 06 association, 07 FOCUS | reading genotypes, correlations between variants and between genes |
+| Fine-mapping | 09 SuSiE, 10 coloc | the same loci and files; coloc's second method runs SuSiE |
+| Genes and gene sets | 14 MAGMA, 15 PoPS | gene-level statistics and the correlation between neighbouring genes |
+| On their own | 08 GREML, 11 PRS-CS, 12 imputation, 13 SMR | genotype reading and correlation code, as in most tasks |
+
+**In series.**  Give the model one task after another in the order of the table, family by
+family, and let it keep its earlier submissions: one session, or a new session per task
+that starts with the earlier `submission/` directories in place.  Later tasks then reuse
+its own genotype reader, correlation kernels and regression code, which is how the
+calibration solution was built (one shared core under fifteen methods).  Start with a short task to learn the interface: 13
+(the published program takes about a minute on `dev`) or 01.  Fix the budget per task in
+advance, and report the order with the results, because a late task has had more help
+from earlier work than an early one.
+
+**In parallel.**  Start one session per task, each with its own working copy; the copies
+can share one read-only `data/` directory, which is most of the 3.7 GB.  This is fastest in
+elapsed time and gives fifteen independent results, at the price of each session
+re-inventing the shared parts.  Two things need care:
+
+* *Timing.*  Run times measured while other sessions load the same machine are not
+  reliable (see "Comparing run times").  Tell the model that its own measurements are
+  indicative only, and do the judging afterwards, one submission at a time on an idle
+  machine.
+* *Resources.*  A run may use 8 threads, and the memory limits range from 4 GB to 30 GB
+  (tasks 02 and 15 are the large ones; the published programs peak at about 7 GB there).
+  Four sessions on a 32-core, 64 GB machine is a comfortable load; fifteen at once needs a
+  machine per few sessions.
+
+**A middle way, which we would choose:** the four families in series within themselves and
+in parallel with each other, plus the four single tasks, which makes eight streams.  It
+keeps the reuse that matters and, with the same budget per task, takes about a quarter of
+the elapsed time of a full series (the longest stream has four tasks).
+
+**Judging takes little time by comparison.**  The published programs need between one and
+twenty-six minutes per set (the tables under "Performance" in each `PROMPT.md`), and
+`evaluate.sh` stops a run at three times the published time.  A submission near the
+calibration solution's speed is judged on all three sets, with one and eight threads, in a
+few minutes.  Always judge one submission at a time.
 
 ## Reading the result
 
