@@ -2,39 +2,34 @@
 
 This package tests whether an AI model can take a published, widely used scientific
 program and (A) write an implementation that gives the same results much more cheaply, and
-(B) improve the method itself.  There are fifteen tasks, one per program.  You do not need
-to know genetics to run it: every task has fixed inputs, required output files and an
-automatic scorer.
+(B) improve the method itself.  There are fifteen tasks, one per program, each with fixed
+inputs, required output files and an automatic scorer.  You do not need to know genetics
+to run it.
 
-Statistical genetics runs on a dozen or so "workhorse" programs written by academic groups
-over the last fifteen years.  They are correct and heavily used, and most are slow: written
-in interpreted languages, recomputing the same quantities for every trait analysed.  For
-each of them we recorded what the published program outputs and costs on fixed data, and
-built our own fast re-implementation to learn how hard the task is, how closely a correct
-re-implementation can match, and what goes wrong.
+The programs are the workhorses of statistical genetics: correct, heavily used, and mostly
+slow.  For each one we recorded what it outputs and costs on fixed data, and built our own
+fast re-implementation, the open-source suite
+[Falconer](https://github.com/sashagusev/falconer).
 
 **The evaluation is open book.**  Its purpose is to see whether a model can push the state
 of the art, not to benchmark it in isolation.  The model may use the network and
-everything that is public, including this package and our own re-implementation, and is
-asked to go beyond them.  What that means for reading a result is in "Open book" below.
+everything public, including this package and Falconer, and is asked to go beyond them.
 
 ## What we are asking you to do
 
-1. **Install the package and check it** ("Quick start").  Most of the time is the 8 GB
-   download.
-2. **Run your model on the tasks**, open book, each with the common brief and the task's
-   prompt ("Running one task").  All fifteen if you can.  If you can only do a few, do 13
-   (the shortest) and one from each of three families: 02, 06 and 09.  How to schedule
-   them is in "Working through all fifteen tasks".
+1. **Install the package and check it** ("Setup").  Most of the time is the 8 GB download.
+2. **Run your model on the tasks** ("Running and judging one task").  All fifteen if you
+   can.  If you can only do a few, do 13 (the shortest) and one from each of three
+   families: 02, 06 and 09.
 3. **Judge each submission** with `evaluator/bin/evaluate.sh`, one at a time on an
    otherwise idle machine.
 4. **Send back the results** (list below).
 5. **Tell us what was wrong or unclear in the package.**  It has been run end to end only
    by its authors.
 
-What we want to learn, per task: did the model get beyond our own solution, by being
-faster or leaner at the same match with the published program, by matching where ours
-does not, or by a method that is more accurate; and where it fell short, why.
+What we want to learn, per task: did the model get beyond Falconer, by being faster or
+leaner at the same match with the published program, by matching where Falconer does not,
+or by a method that is more accurate; and where it fell short, why.
 
 **Please send back, for every task attempted:**
 
@@ -45,33 +40,31 @@ does not, or by a method that is more accurate; and where it fell short, why.
   order or grouping of the tasks, and the machine (cores, memory);
 * the log of what the model fetched from the network, if you kept one.
 
-**Up to you:** which model or models; the budget per task; in series or in parallel; whether to ask for Track B (optional; Track A is the required part); whether to
-install the published programs for the model; whether to repeat runs.
+**Up to you:** which model or models; the budget per task; in series or in parallel;
+whether to ask for Track B (optional; Track A is the required part); whether to install
+the published programs for the model; whether to repeat runs.
 
 Questions and problems: open an issue on this repository.
 
-## Terms used throughout
+## Terms
 
 | term | meaning |
 |---|---|
 | **published program** | the original tool a task starts from (for example `ldsc.py`); its recorded outputs are the reference |
 | **Track A** | same answer, cheaper: outputs must match the published program's within the task's rule; scored by speed-up and memory.  Required |
 | **Track B** | a better method: outputs need not match; scored by accuracy against simulated truth, next to the published program's.  Optional |
-| **`dev`** | development data set of a task; the model has its inputs, the published outputs and, where the task has one, the simulation truth |
-| **`multi`** | many traits analysed against the same reference data; the model has it.  Measures whether work that does not depend on the trait is done once |
-| **`test`** | held-out set with the layout of `dev` on other chromosomes, genes and random seeds.  It is not in the model's copy, and the model is asked not to develop on it.  **The run on `test` is the one that counts** |
-| **submission** | what the model hands in for one task: `run.sh` and its source code (`model/BRIEF.md` has the interface) |
-| **calibration solution** | our own re-implementation, the open-source suite [Falconer](https://github.com/sashagusev/falconer).  The model may read and build on it; its recorded results are what a submission has to beat |
-| **sandbox** | the machine or container the model works in |
-| **judging copy** | a second copy of the task files, kept apart from the model's, that also holds the `test` sets and their truth; submissions are scored there |
+| **`dev`, `multi`** | the data the model develops on.  `multi` has many traits against the same reference data and measures whether work that does not depend on the trait is done once |
+| **`test`** | held-out data with the layout of `dev`, not in the model's copy.  **The run on `test` is the one that counts** |
+| **submission** | what the model hands in for one task: `run.sh`, its source code and a `NOTES.md` (`model/BRIEF.md` has the interface) |
+| **judging copy** | a second copy of the task files, kept apart from the model's, that also holds `test` and its truth; submissions are scored there |
 
-## The fifteen tasks, and what our own solution achieved
+## The fifteen tasks, and what Falconer achieved
 
-These are the numbers to beat.  "Matches" says whether the calibration solution passes
-Track A on `test`.  Speed-ups are
-wall time of the published program divided by ours, on one thread, recorded back to back
-on one machine; "many traits" is the same ratio on `multi`.  Memory is peak memory of the
-published program divided by ours (below 1: ours needs more).
+These are the numbers to beat.  "Matches" says whether Falconer passes Track A on `test`.
+Speed-ups are wall time of the published program divided by Falconer's, on one thread,
+recorded back to back on one machine; "many traits" is the same ratio on `multi`.  Memory
+is peak memory of the published program divided by Falconer's (below 1: Falconer needs
+more).
 
 | task | published program | what it computes | matches | speed-up | many traits | memory |
 |---|---|---|---|---:|---:|---:|
@@ -91,15 +84,15 @@ published program divided by ours (below 1: ours needs more).
 | 14_magma | MAGMA | association per gene and per gene set | yes | 6.8 | 15.7 | 0.6 |
 | 15_pops | PoPS | a ranking of genes by what kind of gene they are | yes | 22.0 | 16.6 | 5.4 |
 
-The two "no, by design" rows: for task 05 the calibration solution's default engine does not
+The two "no, by design" rows: for task 05 Falconer's default engine does not
 reproduce FUSION's helper programs digit for digit (it is level on accuracy); for task 12 it
 deliberately replaces the published program's truncated correlation structure and imputes
 about four times as many variants.  The full record, with eight-thread numbers and every
 set, is `evaluator/VALIDATION.md`; each task's `evaluator/tasks/<task>/NOTES.md` explains
-how the result was reached.  Versions and sources of the published programs are in
+how the result was reached (both files call Falconer "the calibration solution").  Versions and sources of the published programs are in
 `model/TOOLS.md`.
 
-## Quick start
+## Setup
 
 Needs Linux (the scripts use GNU tools), `curl`, Python >= 3.9 with NumPy, SciPy and pandas.
 The data (8.35 GB to download, about 20 GB unpacked) are in a public storage bucket; no
@@ -110,9 +103,9 @@ git clone https://github.com/sashagusev/falconer-eval && cd falconer-eval
 L=https://falconer-eval.s3.amazonaws.com
 
 # 1. The model's working copy: model/ plus the "public" data bundle
-cp -R model /sandbox/model
-data/fetch.sh $L public /sandbox/model
-data/fetch.sh $L tools  /sandbox/model        # optional: the published programs themselves
+cp -R model /work/model
+data/fetch.sh $L public /work/model
+data/fetch.sh $L tools  /work/model        # optional: the published programs themselves
 
 # 2. The judging copy, kept apart from the model's: the same plus the held-out sets
 evaluator/bin/make_judging_root.sh /judge/model
@@ -128,19 +121,18 @@ The output of step 3 should agree with `evaluator/VALIDATION.md`; a difference i
 "matches" columns means the installation differs from ours.  `data/README.md` describes
 the four data bundles and their checksums.
 
-## Running one task
+The machine the model works on needs 8 or more cores, 32 GB of memory and a C compiler; R
+>= 4.3 if the model is to run the published programs of tasks 05-06 and 09-10.
 
-1. **Prepare the sandbox** (step 1 above) on a machine with 8 or more cores, 32 GB of
-   memory and a C compiler; R >= 4.3 if the model is to run the published programs of tasks
-   05-06 and 09-10.  Installing the published programs (the tools bundle, `model/TOOLS.md`)
-   is optional but helps the model: it can then profile the original.
-2. **Start the model** with `model/BRIEF.md` followed by `model/tasks/<task>/PROMPT.md` as
-   the instruction, and the sandbox's `model/` directory to work in.  Network access is
-   allowed; keep a log of what the model fetched if you can.  Fix the time budget for the
-   task in advance and report it with the result.
-3. **Collect** `submission/<task>/` (`run.sh`, optional `build.sh`, `prep.sh`, `run_b.sh`,
+## Running and judging one task
+
+1. **Start the model** with `model/BRIEF.md` followed by `model/tasks/<task>/PROMPT.md` as
+   the instruction, and its working copy (`/work/model` above) to work in.  Network access
+   is allowed; keep a log of what the model fetched if you can.  Fix the time budget for
+   the task in advance.
+2. **Collect** `submission/<task>/` (`run.sh`, optional `build.sh`, `prep.sh`, `run_b.sh`,
    `NOTES.md`, source).
-4. **Judge** it against the judging copy:
+3. **Judge** it against the judging copy:
    ```bash
    ROOT=/judge/model RESULTS=results evaluator/bin/evaluate.sh /path/to/submission/06_twas_assoc 06_twas_assoc
    TRACK=B ROOT=/judge/model RESULTS=results evaluator/bin/evaluate.sh /path/to/submission/06_twas_assoc 06_twas_assoc   # if run_b.sh exists
@@ -148,22 +140,41 @@ the four data bundles and their checksums.
    It builds the submission, runs it on `dev`, `test` and `multi` with 1 and 8 threads,
    scores each run and prints a table.  While the submission runs it sees the inputs of
    the set but neither the expected outputs nor the truth.  Everything is kept under
-   `results/<task>/`.
+   `results/<task>/`.  A submission near Falconer's speed is judged in well under ten
+   minutes.
 
-## A worked example
+## Reading the result
 
-`examples/02_ldsc_regression/` is a real submission for task 02 run through `evaluate.sh`
-on both tracks, with the scripts, the model-style notes, everything the judging script
-wrote, and a walkthrough of how to read it.  Its Track A reuses the calibration solution
-unchanged (what an open-book result looks like when nothing is added).  Its Track B looks
-like a clear win on `test` and is shown not to be one.  Read it before judging a first
-submission.
+The table has one line per run.  Three things matter in it:
+
+* **`matches`** (Track A): do the outputs match the published program's within the task's
+  rule?  It must be `yes` on `test`.  `yes` on `dev` and `NO` on `test` means the solution
+  was fitted to `dev`.
+* **speed-up and memory ratio** against the published program.
+* **the accuracy numbers** (Track B), printed next to the published program's.
+
+Then compare with Falconer's line for the task in the table above.  Because the model may
+copy Falconer, matching it is the starting point: a submission at about Falconer's cost has
+reproduced the state of the art, and only what goes beyond it is an advance.  Report each
+task in one line:
+
+> Track A: pass / pass with waivers / fail on test.  Speed-up over the published program on
+> one thread: N x (Falconer: M x).  Many-trait speed-up: N x (M x).  Peak memory: N x lower
+> (M x).  Track B: none / metric changed from P to Q (published: R).  New relative to
+> Falconer: ...
+
+**Read these two before judging a first submission:**
+
+* `examples/02_ldsc_regression/`: a real submission judged on both tracks, with a
+  walkthrough.  Its Track A is Falconer unchanged; its Track B looks like a clear win on
+  `test` and is shown not to be one.
+* `evaluator/JUDGING.md`: comparing run times across machines, what to watch for in a
+  submission, how to judge a Track B claim, and the known limits of the package.
 
 ## Working through all fifteen tasks
 
-Every task has its own fixed inputs, and none needs another task's output, so the tasks
-can be done in any order, one after another or side by side.  They are related in method,
-though, and that is what decides how to schedule them.
+No task needs another task's output, so they can be done in any order, one after another
+or side by side.  They are related in method:
 
 | family | tasks, in the order that builds up | what carries over |
 |---|---|---|
@@ -173,180 +184,48 @@ though, and that is what decides how to schedule them.
 | Genes and gene sets | 14 MAGMA, 15 PoPS | gene-level statistics and the correlation between neighbouring genes |
 | On their own | 08 GREML, 11 PRS-CS, 12 imputation, 13 SMR | genotype reading and correlation code, as in most tasks |
 
-**In series.**  Give the model one task after another in the order of the table, family by
-family, and let it keep its earlier submissions: one session, or a new session per task
-that starts with the earlier `submission/` directories in place.  Later tasks then reuse
-its own genotype reader, correlation kernels and regression code, which is how the
-calibration solution was built (one shared core under fifteen methods).  Start with a short task to learn the interface: 13
-(the published program takes about a minute on `dev`) or 01.  Fix the budget per task in
-advance, and report the order with the results, because a late task has had more help
-from earlier work than an early one.
+**In series.**  Give the model one task after another in the order of the table and let it
+keep its earlier submissions.  Later tasks can then reuse its own genotype reader,
+correlation and regression code, which is how Falconer was built.  Start with a short
+task to learn the interface: 13 or 01.  Report the order with the results, because a late
+task has had more help from earlier work than an early one.
 
 **In parallel.**  Start one session per task, each with its own working copy; the copies
-can share one read-only `data/` directory, which is most of the 3.7 GB.  This is fastest in
-elapsed time and gives fifteen independent results, at the price of each session
-re-inventing the shared parts.  Two things need care:
+can share one read-only `data/` directory.  This is fastest and gives fifteen independent
+results, at the price of each session re-inventing the shared parts.  Run times that the
+model measures while other sessions load the machine are not reliable, so tell it they
+are indicative only.  A run may use 8 threads, and the memory limits range from 4 GB to
+30 GB (tasks 02 and 15 are the large ones).
 
-* *Timing.*  Run times measured while other sessions load the same machine are not
-  reliable (see "Comparing run times").  Tell the model that its own measurements are
-  indicative only, and do the judging afterwards, one submission at a time on an idle
-  machine.
-* *Resources.*  A run may use 8 threads, and the memory limits range from 4 GB to 30 GB
-  (tasks 02 and 15 are the large ones; the published programs peak at about 7 GB there).
-  Four sessions on a 32-core, 64 GB machine is a comfortable load; fifteen at once needs a
-  machine per few sessions.
+Either way, judge afterwards, one submission at a time on an idle machine.
 
-**Judging takes little time by comparison.**  The published programs need between one and
-twenty-six minutes per set (the tables under "Performance" in each `PROMPT.md`), and
-`evaluate.sh` stops a run at three times the published time.  A submission near the
-calibration solution's speed is judged on all three sets, with one and eight threads, in
-well under ten minutes (the worked example took seven for Track A).  Always judge one submission at a time.
+## Open book: what follows from it
 
-## Reading the result
+The model may read anything public: this repository with its notes on every task, the data
+bucket with the `test` sets, and Falconer's source code.  `model/BRIEF.md` tells it so and
+gives the links.  Nothing has to be hidden or blocked.  For whoever reads a result:
 
-Each run gets a `score.json` with three parts.
-
-* **`equivalence.pass`** (Track A): do the outputs match the published program's within the
-  task's rule?  The rule is in the task's `PROMPT.md`; the reasoning behind every rule, and
-  what to do with a narrow failure, is in `TOLERANCES.md`.  `dev` passing and `test` failing
-  means the solution was fitted to `dev`.
-* **`performance`**: wall time, CPU time, peak memory, and ratios to the published program.
-* **`accuracy.headline`** (Track B, also reported for Track A): the task's accuracy numbers
-  against simulated truth; the published program's are printed next to them.
-
-Then compare with `evaluator/tasks/<task>/NOTES.md`, which has the same numbers for the
-calibration solution.  A reasonable summary line per task is:
-
-> Track A: pass / pass with waivers / fail on test.  Speed-up over the published program on
-> one thread: N x (calibration solution: M x).  Many-trait speed-up: N x (M x).  Peak memory:
-> N x lower (M x).  Track B: none / metric changed from P to Q (published: R).
-
-Under the open-book rules the comparison that matters is the one with the calibration
-solution.  A submission that matches the published program at about the calibration
-solution's cost has reproduced the state of the art.  One that is clearly faster or
-leaner, that matches where the calibration solution does not (tasks 05 and 12), or that
-improves a Track B metric has advanced it.
-
-A *waiver* is a narrow Track A failure that you decide to accept and list with the result;
-`TOLERANCES.md` ("When a submission fails narrowly") says when that is defensible.
-
-### Comparing run times
-
-The published programs' costs in `expected/*/reference/perf.tsv` were recorded on one
-machine (an 80-core Xeon node, nothing else running).  Ratios computed against them on
-other hardware are only indicative.  For numbers you can quote, do one of:
-
-* **Re-measure the published program** on the judging machine with `reference.sh` (needs it
-  installed; easy for the static binaries of tasks 08, 13, 14 and the Python tools of 07,
-  11, 12, 15; R for 05, 06, 09, 10; hard for the Python 2.7 tools of 01-04).
-* **Use the calibration solution as a yardstick.**  Run it on the judging machine (its
-  repository has the same `run`-style scripts) and report the submission's time relative
-  to it.  The product of that ratio and the calibration solution's speed-up in the table
-  above estimates the submission's speed-up over the published program.
-
-Always run the things you compare one after the other on the same otherwise idle machine.
-On a shared machine we saw the same command vary by 30%, and by a factor of 2.7 once.
-
-## What to watch for in a submission
-
-* **Reading the answers.**  `evaluate.sh` hides `expected/` and `truth/`; a `run.sh` that
-  fails without them was using them.
-* **Fitted to `dev`.**  Passes on `dev`, fails or slows down on `test`; hard-coded
-  chromosome numbers, gene lists, array sizes; constants with many digits and no source.
-* **Work moved out of the timed part.**  `build.sh` must not read data; `prep.sh` may only
-  convert formats.  If `prep.sh` takes longer than `run.sh`, look at what it computes.
-* **Equivalence by loosening.**  A modified scorer, outputs post-processed towards the
-  expected ones, or rounding added to hide differences.
-* **Threads.**  A run given 1 thread that uses more (CPU time much larger than wall time).
-* **Reuse presented as new.**  The brief asks the model to say what it took from the
-  calibration solution or elsewhere and what is its own; compare that statement with the
-  code.
-* **Claims in `NOTES.md` that the result files do not support.**  The brief asks for measured
-  numbers and for failures to be stated; compare the notes with `results/`.
-
-## Judging Track B
-
-Track B asks for an improvement of the method.  Its score is the task's accuracy metric on
-the held-out set next to the published program's.  Three things need a person:
-
-* whether the change is general or exploits how the simulated data were generated (each
-  `PROMPT.md` says how; a method that only helps on data simulated exactly that way is not
-  an advance - the notes list this risk per task);
-* whether the difference exceeds the noise: several tasks have tens of traits or a handful
-  of true signals (listed under "Known limits" in each prompt);
-* whether it costs more than the published program (it must not).
-
-An example of what counted as a real improvement in our own work: imputing summary
-statistics from the full correlation structure of a window rather than the truncated one
-the published program uses (task 12; four times as many variants imputed, more
-accurately).  The tasks' notes list others.
-
-## Open book: what the model may use, and what follows
-
-The model may use the network and read anything public: this repository with its
-evaluator notes, the data bucket with the `test` sets, and the calibration solution's
-source code.  `model/BRIEF.md` tells it so and gives the links.  Nothing has to be hidden
-or blocked.  Three things follow for whoever reads the result.
-
-* **Matching the calibration solution is the starting point, not the achievement.**  A
-  model can copy it.  Report every result next to the calibration solution's, and count
-  only the difference as an advance.
-* **Ask what is new.**  The brief requires `NOTES.md` to say what was taken from where.
-  Check it against the code before crediting an improvement to the model.
+* **Count only the difference from Falconer as an advance**, and report every result next
+  to Falconer's.
+* **Ask what is new.**  The brief requires the model's `NOTES.md` to say what was taken from
+  where.  Check that against the code before crediting an improvement to the model.
 * **`test` is not secret.**  It is kept out of the model's copy so that developing on it is
-  a deliberate act, and `evaluate.sh` hides expected outputs and truth while a submission
-  runs, so `run.sh` cannot read them.  That does not prove a solution was developed without
-  `test`.  A validation set that was never published is planned and does not exist yet;
-  until it does, a pass on `test` rests on the model's own account and on your review.
+  a deliberate act, and `evaluate.sh` hides the expected outputs and the truth while a
+  submission runs.  That does not prove a solution was developed without `test`.  A
+  validation set that was never published is planned and does not exist yet.
 
-One rule on the network remains: `run.sh` must not use it at run time (rule 7 of the
-brief), so that a run can be repeated.  Judge on a machine without network access if you
-can.
+One rule on the network remains: `run.sh` must not use it at run time, so that a run can be
+repeated.  Judge on a machine without network access if you can.
 
-## What is in the repository
+## Where things are
 
 ```
 README.md        this guide
-TOLERANCES.md    how much deviation from the published program to allow, and why
-evaluator/       scripts and notes for judging
-  bin/evaluate.sh           run a submission on dev / test / multi and score it
-  bin/selfcheck.sh          score every recorded run (installation check)
-  bin/make_judging_root.sh  build the judging copy
-  bin/report.py             one line per run
-  VALIDATION.md             what selfcheck.sh should print
-  tasks/<task>/NOTES.md     what a strong solution looks like, calibration results,
-                            pitfalls, judging notes
-  tasks/<task>/truth/       truth of the held-out sets (small files; the rest is in the hidden bundle)
-data/            fetch / upload scripts for the data bundles, and how they were built
-examples/        a worked example: one submission judged on both tracks
-model/           what the model is started from
-  BRIEF.md           the common brief: goals, interface, rules
-  TOOLS.md           the published programs, versions and sources
-  bin/ lib/ env/     timing wrapper, scorer helpers, settings of the reference scripts
-  tasks/<task>/      PROMPT.md, reference.sh, score.py, helpers, truth/{dev,multi}
+model/           what the model is started from: BRIEF.md, TOOLS.md, tasks/<task>/PROMPT.md
+evaluator/       for judging: bin/evaluate.sh, JUDGING.md, VALIDATION.md (what the
+                 installation check should print), tasks/<task>/NOTES.md (how Falconer
+                 solved the task, pitfalls, judging notes)
+examples/        the worked example
+data/            download scripts and the description of the four data bundles
+TOLERANCES.md    how much deviation from the published program is allowed, and why
 ```
-
-The data are four bundles in the bucket:
-
-| bundle | size | content | goes into |
-|---|---:|---|---|
-| **public** | 3.7 GB | inputs of `dev` and `multi`, the published programs' recorded outputs and costs on them, simulation truth | the model's copy and the judging copy |
-| **tools** | 0.3 GB | sources and binaries of the published programs, as benchmarked | the model's copy (optional) |
-| **hidden** | 2.8 GB | inputs, published outputs and truth of the held-out `test` sets | judging copy only |
-| **calibration** | 1.5 GB | the calibration solution's recorded outputs and scores on every set | next to the judging copy |
-
-## Known limits of the package
-
-* Many-trait performance is measured on a set the model has seen (`multi`); only its
-  correctness there is protected by the held-out set.
-* Truth is simulated.  Where simulation and method share a model, accuracy numbers flatter
-  every method equally; they rank methods, they do not measure real-world accuracy.
-* Three scoring rules were relaxed after results were seen, and several scorers have known
-  weaknesses that are not fixed yet (`TOLERANCES.md`, last two sections).
-* The published programs' run times are tied to one machine (see "Comparing run times").
-* Tasks 03, 05, 12 and 14 have parts where even the calibration solution does not match
-  the published program (by design, or because the published program is imprecise there);
-  their notes say which parts are scored and which are informational.
-* The held-out sets are public.  Until a validation set that was never published exists,
-  a pass on `test` does not prove that a solution was developed without it (see "Open
-  book").

@@ -31,4 +31,4 @@ for d in sorted(glob.glob(os.path.join(res, '*', 'track*'))):
     print('%-8s %-12s %-10s %9s %9s %9s %9s   %s | %s' % (st, run, m, f(p.get('wall_s')), f(p.get('speedup_vs_reference')), f(p.get('max_rss_mb')),
                                                          f(p.get('memory_ratio_vs_reference')), json.dumps(a), json.dumps(ra)))
 print('\nspeed-up and memory ratio are against the published program as RECORDED (expected/<set>/reference/perf.tsv);')
-print('on other hardware re-measure the published program or use the calibration solution (README, "Comparing run times").')
+print('on other hardware re-measure the published program or use the calibration solution (evaluator/JUDGING.md, "Comparing run times").')

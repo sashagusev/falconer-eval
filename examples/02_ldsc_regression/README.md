@@ -99,7 +99,7 @@ simulated traits; the genetic correlations are unchanged):
 On `test`, the set that counts, this looks like a large improvement: the error is less
 than half the published program's and the coverage goes from 0.69 to 0.94.  It costs
 nothing (the run times are those of Track A).  **It should not be credited**, for the
-reasons the top-level README lists under "Judging Track B":
+reasons `evaluator/JUDGING.md` lists under "Judging Track B":
 
 * **It is not general.**  On `dev` and `multi` the same change makes the estimates worse:
   they are biased upwards by 0.023 and the coverage falls to 0.55.  The difference between
