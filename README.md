@@ -45,8 +45,7 @@ does not, or by a method that is more accurate; and where it fell short, why.
   order or grouping of the tasks, and the machine (cores, memory);
 * the log of what the model fetched from the network, if you kept one.
 
-**Up to you:** which model or models; the budget per task; in series, in parallel or by
-family; whether to ask for Track B (optional; Track A is the required part); whether to
+**Up to you:** which model or models; the budget per task; in series or in parallel; whether to ask for Track B (optional; Track A is the required part); whether to
 install the published programs for the model; whether to repeat runs.
 
 Questions and problems: open an issue on this repository.
@@ -196,11 +195,6 @@ re-inventing the shared parts.  Two things need care:
   (tasks 02 and 15 are the large ones; the published programs peak at about 7 GB there).
   Four sessions on a 32-core, 64 GB machine is a comfortable load; fifteen at once needs a
   machine per few sessions.
-
-**A middle way, which we would choose:** the four families in series within themselves and
-in parallel with each other, plus the four single tasks, which makes eight streams.  It
-keeps the reuse that matters and, with the same budget per task, takes about a quarter of
-the elapsed time of a full series (the longest stream has four tasks).
 
 **Judging takes little time by comparison.**  The published programs need between one and
 twenty-six minutes per set (the tables under "Performance" in each `PROMPT.md`), and
