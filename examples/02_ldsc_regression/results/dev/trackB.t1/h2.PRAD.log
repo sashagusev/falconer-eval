@@ -1,0 +1,13 @@
+Reading summary statistics from __WORK__/handoff/example/results/02_ldsc_regression/stage/data/ldsc/sumstats/dev/PRAD.sumstats.gz ...
+Read summary statistics for 1189185 SNPs.
+Reading reference panel LD Score from __WORK__/handoff/example/results/02_ldsc_regression/stage/data/ldsc/eur_w_ld_chr/[1-22] ... (ldscore_fromlist)
+Read reference panel LD Scores for 1290028 SNPs.
+Removing partitioned LD Scores with zero variance.
+Reading regression weight LD Score from __WORK__/handoff/example/results/02_ldsc_regression/stage/data/ldsc/eur_w_ld_chr/[1-22] ... (ldscore_fromlist)
+Read regression weight LD Scores for 1290028 SNPs.
+After merging with reference panel LD, 1170462 SNPs remain.
+After merging with regression SNP LD, 1170462 SNPs remain.
+Total Observed scale h2: 0.203 (0.0233)
+Lambda GC: 1.2266
+Mean Chi^2: 1.5122
+Intercept: constrained to 1.

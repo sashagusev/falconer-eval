@@ -1,0 +1,229 @@
+{
+ "task": "02_ldsc_regression",
+ "set": "test",
+ "submission": "__WORK__/handoff/example/results/02_ldsc_regression/test/trackA.t8",
+ "equivalence": {
+  "pass": true,
+  "files": {
+   "h2 logs": {
+    "rows_reference": 16,
+    "rows_submission": 16,
+    "rows_missing": 0,
+    "rows_extra": 0,
+    "columns_missing": [],
+    "cells": 128,
+    "cells_outside_tolerance": 0,
+    "max_abs_diff": 0.0,
+    "max_rel_diff": 0.0,
+    "worst_column": null,
+    "rtol": 0.0,
+    "atol": 0.00015,
+    "cells_both_missing": 4,
+    "pass": true
+   },
+   "partitioned h2 logs": {
+    "rows_reference": 2,
+    "rows_submission": 2,
+    "rows_missing": 0,
+    "rows_extra": 0,
+    "columns_missing": [],
+    "cells": 16,
+    "cells_outside_tolerance": 0,
+    "max_abs_diff": 0.0,
+    "max_rel_diff": 0.0,
+    "worst_column": null,
+    "rtol": 0.0,
+    "atol": 0.00015,
+    "cells_both_missing": 0,
+    "pass": true
+   },
+   "rg summary tables": {
+    "rows_reference": 21,
+    "rows_submission": 21,
+    "rows_missing": 0,
+    "rows_extra": 0,
+    "columns_missing": [],
+    "cells": 189,
+    "cells_outside_tolerance": 0,
+    "max_abs_diff": 0.0,
+    "max_rel_diff": 0.0,
+    "worst_column": null,
+    "rtol": 0.0002,
+    "atol": 0.00015,
+    "cells_both_missing": 0,
+    "pass": true
+   },
+   "rg p-values": {
+    "rows_reference": 21,
+    "rows_submission": 21,
+    "rows_missing": 0,
+    "rows_extra": 0,
+    "columns_missing": [],
+    "cells": 21,
+    "cells_outside_tolerance": 0,
+    "max_abs_diff": 0.0,
+    "max_rel_diff": 0.0,
+    "worst_column": null,
+    "rtol": 0.0015,
+    "atol": 1e-300,
+    "cells_both_missing": 0,
+    "pass": true
+   },
+   "part.sim.1.results": {
+    "rows_reference": 97,
+    "rows_submission": 97,
+    "rows_missing": 0,
+    "rows_extra": 0,
+    "columns_missing": [],
+    "cells": 873,
+    "cells_outside_tolerance": 0,
+    "max_abs_diff": 0.166015625,
+    "max_rel_diff": 1.0534474206526985e-10,
+    "worst_column": "Enrichment",
+    "rtol": 1e-05,
+    "atol": 1e-07,
+    "cells_both_missing": 1,
+    "pass": true
+   },
+   "part.sim.2.results": {
+    "rows_reference": 97,
+    "rows_submission": 97,
+    "rows_missing": 0,
+    "rows_extra": 0,
+    "columns_missing": [],
+    "cells": 873,
+    "cells_outside_tolerance": 0,
+    "max_abs_diff": 0.2666015625,
+    "max_rel_diff": 0.4823422079813633,
+    "worst_column": "Enrichment_std_error",
+    "rtol": 1e-05,
+    "atol": 1e-07,
+    "cells_both_missing": 1,
+    "pass": true
+   }
+  }
+ },
+ "accuracy": {
+  "h2": {
+   "n": 16,
+   "n_not_estimated": 0,
+   "bias": -0.008619922297300731,
+   "rmse": 0.016288112620545442,
+   "mean_se": 0.007206250000000001,
+   "sd_error": 0.014273501876435482,
+   "se_over_sd": 0.5048690967629322,
+   "mean_z2": 4.627546879143363,
+   "coverage95": 0.6875,
+   "relative_bias": -0.04670722814433372,
+   "bias_vs_h2_of_all_snps": -0.02582216572619533,
+   "mean_intercept": 1.0304
+  },
+  "h2_partitioned": {
+   "n": 2,
+   "n_not_estimated": 0,
+   "bias": 0.0021046453374034962,
+   "rmse": 0.0031490104609768472,
+   "mean_se": 0.00775,
+   "sd_error": 0.003312622793825865,
+   "se_over_sd": 2.339535915300894,
+   "mean_z2": 0.15892552223429643,
+   "coverage95": 1.0,
+   "relative_bias": 0.022813606856975754,
+   "bias_vs_h2_of_all_snps": -0.018897257136611348,
+   "mean_intercept": 1.0354999999999999
+  },
+  "rg": {
+   "n": 21,
+   "n_not_estimated": 0,
+   "bias": -0.0038483970529019818,
+   "rmse": 0.02963422481370404,
+   "mean_se": 0.03589523809523809,
+   "sd_error": 0.030108901946998758,
+   "se_over_sd": 1.1921802448466943,
+   "mean_z2": 0.6829698466693065,
+   "coverage95": 1.0,
+   "correlation_with_truth": 0.9794118303867362,
+   "gcov_intercept_bias": -0.0025600173850046514
+  },
+  "enrichment": {
+   "n": 6,
+   "n_not_estimated": 0,
+   "bias": -0.7329374132170448,
+   "rmse": 1.2580874831780917,
+   "mean_se": 0.898535375642818,
+   "sd_error": 1.1201358115707711,
+   "se_over_sd": 0.8021664572823524,
+   "mean_z2": 1.6134447040474258,
+   "coverage95": 0.8333333333333334,
+   "by_category": {
+    "H3K27ac_Hnisz": {
+     "truth": 2.0860971650462785,
+     "mean_estimate": 1.9964430856048998,
+     "mean_se": 0.0767082781900013
+    },
+    "Repressed_Hoffman": {
+     "truth": 0.3618879314206528,
+     "mean_estimate": 0.42320484298809696,
+     "mean_se": 0.13077712303800465
+    },
+    "TSS_Hoffman": {
+     "truth": 15.822823565787283,
+     "mean_estimate": 13.652348494010084,
+     "mean_se": 2.488120725700448
+    }
+   }
+  },
+  "headline": {
+   "h2_bias": -0.008619922297300731,
+   "h2_rmse": 0.016288112620545442,
+   "h2_cover95": 0.6875,
+   "rg_bias": -0.0038483970529019818,
+   "rg_rmse": 0.02963422481370404,
+   "rg_cover95": 1.0
+  }
+ },
+ "performance": {
+  "wall_s": 29.81,
+  "cpu_s": 67.43,
+  "max_rss_mb": 1358.7,
+  "commands": 5,
+  "failed_commands": 0,
+  "steps": {
+   "h2": {
+    "wall_s": 3.56,
+    "cpu_s": 13.49,
+    "max_rss_mb": 400.5,
+    "commands": 1,
+    "failed_commands": 0,
+    "speedup_vs_reference": 46.16
+   },
+   "part": {
+    "wall_s": 6.38,
+    "cpu_s": 8.95,
+    "max_rss_mb": 1358.7,
+    "commands": 1,
+    "failed_commands": 0,
+    "speedup_vs_reference": 58.29
+   },
+   "rg": {
+    "wall_s": 19.87,
+    "cpu_s": 44.99,
+    "max_rss_mb": 859.1,
+    "commands": 3,
+    "failed_commands": 0,
+    "speedup_vs_reference": 6.09
+   }
+  },
+  "reference": {
+   "wall_s": 657.31,
+   "cpu_s": 651.61,
+   "max_rss_mb": 7112.1,
+   "commands": 21,
+   "failed_commands": 0
+  },
+  "speedup_vs_reference": 22.05,
+  "cpu_ratio_vs_reference": 9.66,
+  "memory_ratio_vs_reference": 5.23
+ },
+ "notes": "Truth: expected common-SNP heritability, enrichment and genetic correlation of the simulated traits; the real trait (PRAD) enters Track A only."
+}

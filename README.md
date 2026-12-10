@@ -151,6 +151,15 @@ the four data bundles and their checksums.
    the set but neither the expected outputs nor the truth.  Everything is kept under
    `results/<task>/`.
 
+## A worked example
+
+`examples/02_ldsc_regression/` is a real submission for task 02 run through `evaluate.sh`
+on both tracks, with the scripts, the model-style notes, everything the judging script
+wrote, and a walkthrough of how to read it.  Its Track A reuses the calibration solution
+unchanged (what an open-book result looks like when nothing is added).  Its Track B looks
+like a clear win on `test` and is shown not to be one.  Read it before judging a first
+submission.
+
 ## Working through all fifteen tasks
 
 Every task has its own fixed inputs, and none needs another task's output, so the tasks
@@ -196,8 +205,8 @@ the elapsed time of a full series (the longest stream has four tasks).
 **Judging takes little time by comparison.**  The published programs need between one and
 twenty-six minutes per set (the tables under "Performance" in each `PROMPT.md`), and
 `evaluate.sh` stops a run at three times the published time.  A submission near the
-calibration solution's speed is judged on all three sets, with one and eight threads, in a
-few minutes.  Always judge one submission at a time.
+calibration solution's speed is judged on all three sets, with one and eight threads, in
+well under ten minutes (the worked example took seven for Track A).  Always judge one submission at a time.
 
 ## Reading the result
 
@@ -315,6 +324,7 @@ evaluator/       scripts and notes for judging
                             pitfalls, judging notes
   tasks/<task>/truth/       truth of the held-out sets (small files; the rest is in the hidden bundle)
 data/            fetch / upload scripts for the data bundles, and how they were built
+examples/        a worked example: one submission judged on both tracks
 model/           what the model is started from
   BRIEF.md           the common brief: goals, interface, rules
   TOOLS.md           the published programs, versions and sources

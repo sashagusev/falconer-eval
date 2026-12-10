@@ -1,0 +1,245 @@
+{
+ "task": "02_ldsc_regression",
+ "set": "multi",
+ "submission": "__WORK__/handoff/example/results/02_ldsc_regression/multi/trackA.t8",
+ "equivalence": {
+  "pass": true,
+  "files": {
+   "h2 logs": {
+    "rows_reference": 40,
+    "rows_submission": 40,
+    "rows_missing": 0,
+    "rows_extra": 0,
+    "columns_missing": [],
+    "cells": 320,
+    "cells_outside_tolerance": 0,
+    "max_abs_diff": 0.0,
+    "max_rel_diff": 0.0,
+    "worst_column": null,
+    "rtol": 0.0,
+    "atol": 0.00015,
+    "cells_both_missing": 6,
+    "pass": true
+   },
+   "partitioned h2 logs": {
+    "rows_reference": 3,
+    "rows_submission": 3,
+    "rows_missing": 0,
+    "rows_extra": 0,
+    "columns_missing": [],
+    "cells": 24,
+    "cells_outside_tolerance": 0,
+    "max_abs_diff": 0.0,
+    "max_rel_diff": 0.0,
+    "worst_column": null,
+    "rtol": 0.0,
+    "atol": 0.00015,
+    "cells_both_missing": 0,
+    "pass": true
+   },
+   "rg summary tables": {
+    "rows_reference": 45,
+    "rows_submission": 45,
+    "rows_missing": 0,
+    "rows_extra": 0,
+    "columns_missing": [],
+    "cells": 405,
+    "cells_outside_tolerance": 0,
+    "max_abs_diff": 4.958298679189066e-05,
+    "max_rel_diff": 0.012424799814785704,
+    "worst_column": "rg",
+    "rtol": 0.0002,
+    "atol": 0.00015,
+    "cells_both_missing": 0,
+    "pass": true
+   },
+   "rg p-values": {
+    "rows_reference": 45,
+    "rows_submission": 45,
+    "rows_missing": 0,
+    "rows_extra": 0,
+    "columns_missing": [],
+    "cells": 45,
+    "cells_outside_tolerance": 0,
+    "max_abs_diff": 2.5844904025990045e-05,
+    "max_rel_diff": 0.00026507593872810304,
+    "worst_column": "p",
+    "rtol": 0.0015,
+    "atol": 1e-300,
+    "cells_both_missing": 0,
+    "pass": true
+   },
+   "part.sim.1.results": {
+    "rows_reference": 97,
+    "rows_submission": 97,
+    "rows_missing": 0,
+    "rows_extra": 0,
+    "columns_missing": [],
+    "cells": 873,
+    "cells_outside_tolerance": 0,
+    "max_abs_diff": 0.308349609375,
+    "max_rel_diff": 1.0,
+    "worst_column": "Enrichment",
+    "rtol": 1e-05,
+    "atol": 1e-07,
+    "cells_both_missing": 1,
+    "pass": true
+   },
+   "part.sim.2.results": {
+    "rows_reference": 97,
+    "rows_submission": 97,
+    "rows_missing": 0,
+    "rows_extra": 0,
+    "columns_missing": [],
+    "cells": 873,
+    "cells_outside_tolerance": 0,
+    "max_abs_diff": 0.087158203125,
+    "max_rel_diff": 0.430197460094927,
+    "worst_column": "Enrichment_std_error",
+    "rtol": 1e-05,
+    "atol": 1e-07,
+    "cells_both_missing": 1,
+    "pass": true
+   },
+   "part.sim.3.results": {
+    "rows_reference": 97,
+    "rows_submission": 97,
+    "rows_missing": 0,
+    "rows_extra": 0,
+    "columns_missing": [],
+    "cells": 873,
+    "cells_outside_tolerance": 0,
+    "max_abs_diff": 0.89990234375,
+    "max_rel_diff": 1.686813372072762e-10,
+    "worst_column": "Enrichment",
+    "rtol": 1e-05,
+    "atol": 1e-07,
+    "cells_both_missing": 1,
+    "pass": true
+   }
+  }
+ },
+ "accuracy": {
+  "h2": {
+   "n": 40,
+   "n_not_estimated": 0,
+   "bias": -0.0015788422337524046,
+   "rmse": 0.023063997762229862,
+   "mean_se": 0.01457,
+   "sd_error": 0.023303026104296014,
+   "se_over_sd": 0.6252406848273648,
+   "mean_z2": 2.1947845440693845,
+   "coverage95": 0.875,
+   "relative_bias": 0.007447144833534361,
+   "bias_vs_h2_of_all_snps": -0.05270306860556627,
+   "mean_intercept": 1.0670425000000001
+  },
+  "h2_partitioned": {
+   "n": 3,
+   "n_not_estimated": 0,
+   "bias": -0.009619884459277825,
+   "rmse": 0.02646982489208946,
+   "mean_se": 0.013666666666666666,
+   "sd_error": 0.030202055877241802,
+   "se_over_sd": 0.45250782669284867,
+   "mean_z2": 3.588672400733915,
+   "coverage95": 0.6666666666666666,
+   "relative_bias": -0.017406580281729627,
+   "bias_vs_h2_of_all_snps": -0.06368157118673468,
+   "mean_intercept": 1.0859333333333334
+  },
+  "rg": {
+   "n": 45,
+   "n_not_estimated": 0,
+   "bias": 0.00046213854915656556,
+   "rmse": 0.03367133630101838,
+   "mean_se": 0.030913324604538668,
+   "sd_error": 0.03404860804510182,
+   "se_over_sd": 0.9079174268619128,
+   "mean_z2": 1.0882572633835457,
+   "coverage95": 0.9555555555555556,
+   "correlation_with_truth": 0.9908604772714642,
+   "gcov_intercept_bias": 0.0040520983221883095
+  },
+  "enrichment": {
+   "n": 9,
+   "n_not_estimated": 0,
+   "bias": -2.2320270032130414,
+   "rmse": 3.4832230660548036,
+   "mean_se": 2.001742478673753,
+   "sd_error": 2.8363287332266416,
+   "se_over_sd": 0.705751225245512,
+   "mean_z2": 6.662555924713503,
+   "coverage95": 0.7777777777777778,
+   "by_category": {
+    "Coding_UCSC": {
+     "truth": 15.494895164459004,
+     "mean_estimate": 10.766231087614608,
+     "mean_se": 2.6232164496098878
+    },
+    "Conserved_LindbladToh": {
+     "truth": 10.222320717624426,
+     "mean_estimate": 8.102999399660916,
+     "mean_se": 2.131475947888671
+    },
+    "Enhancer_Hoffman": {
+     "truth": 3.523832157885509,
+     "mean_estimate": 3.6757365430542897,
+     "mean_se": 1.2505350385227012
+    }
+   }
+  },
+  "headline": {
+   "h2_bias": -0.0015788422337524046,
+   "h2_rmse": 0.023063997762229862,
+   "h2_cover95": 0.875,
+   "rg_bias": 0.00046213854915656556,
+   "rg_rmse": 0.03367133630101838,
+   "rg_cover95": 0.9555555555555556
+  }
+ },
+ "performance": {
+  "wall_s": 18.35,
+  "cpu_s": 68.05,
+  "max_rss_mb": 1359.2,
+  "commands": 3,
+  "failed_commands": 0,
+  "steps": {
+   "h2": {
+    "wall_s": 5.58,
+    "cpu_s": 30.13,
+    "max_rss_mb": 402.9,
+    "commands": 1,
+    "failed_commands": 0,
+    "speedup_vs_reference": 71.23
+   },
+   "part": {
+    "wall_s": 6.43,
+    "cpu_s": 11.91,
+    "max_rss_mb": 1359.2,
+    "commands": 1,
+    "failed_commands": 0,
+    "speedup_vs_reference": 71.58
+   },
+   "rg": {
+    "wall_s": 6.34,
+    "cpu_s": 26.01,
+    "max_rss_mb": 923.2,
+    "commands": 1,
+    "failed_commands": 0,
+    "speedup_vs_reference": 44.26
+   }
+  },
+  "reference": {
+   "wall_s": 1138.31,
+   "cpu_s": 1130.3,
+   "max_rss_mb": 7132.5,
+   "commands": 52,
+   "failed_commands": 0
+  },
+  "speedup_vs_reference": 62.03,
+  "cpu_ratio_vs_reference": 16.61,
+  "memory_ratio_vs_reference": 5.25
+ },
+ "notes": "Truth: expected common-SNP heritability, enrichment and genetic correlation of the simulated traits; the real trait (PRAD) enters Track A only."
+}

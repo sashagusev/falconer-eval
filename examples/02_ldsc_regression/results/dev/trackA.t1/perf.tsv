@@ -1,0 +1,6 @@
+label	wall_s	user_s	sys_s	maxrss_mb	exit	host	cpus
+h2.all	14.7	12.65	0.64	421.2	0	node-002	80
+part.all	8.32	7.35	0.88	1418.6	0	node-002	80
+rg.1	10.71	10.02	0.63	901.3	0	node-002	80
+rg.2	10.7	10.04	0.58	909.3	0	node-002	80
+rg.3	11.01	10.3	0.65	892.5	0	node-002	80
