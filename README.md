@@ -1,10 +1,16 @@
 # Evaluation package: re-implementing published statistical-genetics methods
 
 This package tests whether an AI model can take a published, widely used scientific
-program and (A) write an implementation that gives the same results much more cheaply, and
-(B) improve the method itself.  There are fifteen tasks, one per program, each with fixed
-inputs, required output files and an automatic scorer.  You do not need to know genetics
-to run it.
+program and write an implementation that gives the same results much more cheaply
+(**Track A**, required), and improve the method itself (**Track B**, optional, scored by
+accuracy against simulated truth).  There are fifteen tasks, one per program, each with
+fixed inputs, required output files and an automatic scorer.  You do not need to know
+genetics to run it.
+
+Each task has three data sets.  The model develops on `dev` and `multi`; `multi` has many
+traits against the same reference data and shows whether work that does not depend on the
+trait is done once.  `test` is held out: it is not in the model's copy, and **the run on
+`test` is the one that counts**.
 
 The programs are the workhorses of statistical genetics: correct, heavily used, and mostly
 slow.  For each one we recorded what it outputs and costs on fixed data, and built our own
@@ -45,18 +51,6 @@ whether to ask for Track B (optional; Track A is the required part); whether to 
 the published programs for the model; whether to repeat runs.
 
 Questions and problems: open an issue on this repository.
-
-## Terms
-
-| term | meaning |
-|---|---|
-| **published program** | the original tool a task starts from (for example `ldsc.py`); its recorded outputs are the reference |
-| **Track A** | same answer, cheaper: outputs must match the published program's within the task's rule; scored by speed-up and memory.  Required |
-| **Track B** | a better method: outputs need not match; scored by accuracy against simulated truth, next to the published program's.  Optional |
-| **`dev`, `multi`** | the data the model develops on.  `multi` has many traits against the same reference data and measures whether work that does not depend on the trait is done once |
-| **`test`** | held-out data with the layout of `dev`, not in the model's copy.  **The run on `test` is the one that counts** |
-| **submission** | what the model hands in for one task: `run.sh`, its source code and a `NOTES.md` (`model/BRIEF.md` has the interface) |
-| **judging copy** | a second copy of the task files, kept apart from the model's, that also holds `test` and its truth; submissions are scored there |
 
 ## The fifteen tasks, and what Falconer achieved
 
