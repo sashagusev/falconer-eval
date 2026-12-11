@@ -19,7 +19,7 @@ other hardware are only indicative.  For numbers you can quote, do one of:
 
 * **Re-measure the published program** on the judging machine with `reference.sh` (needs it
   installed; easy for the static binaries of tasks 08, 13, 14 and the Python tools of 07,
-  11, 12, 15; R for 06, 09, 10; hard for the Python 2.7 tools of 02-04).
+  11, 12; R for 06, 09, 10; hard for the Python 2.7 tools of 02-04).
 * **Use the calibration solution as a yardstick.**  Run it on the judging machine (its
   repository has the same `run`-style scripts) and report the submission's time relative
   to it.  The product of that ratio and the calibration solution's speed-up in the README's

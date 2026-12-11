@@ -53,12 +53,8 @@ ends with `SELF-CHECK PASSED` or with the list of runs that differ.
 | 14_magma | dev | yes | yes | 6.8 | 15.29 | 0.28 |
 | 14_magma | multi | yes | yes | 15.73 | 38.91 | 0.5 |
 | 14_magma | test | yes | yes | 6.79 | 13.7 | 0.56 |
-| 15_pops | dev | yes | yes | 21.75 | 51.64 | 4.95 |
-| 15_pops | dev_loco22 | yes | yes | 26.67 | 63.63 | 6.36 |
-| 15_pops | multi | yes | yes | 16.61 | 48.16 | 3.45 |
-| 15_pops | test | yes | yes | 21.96 | 43.67 | 5.4 |
 
-129 scored runs (43 task-set pairs); no scorer stopped with an error.  Last run on
+117 scored runs (39 task-set pairs); no scorer stopped with an error.  Last run on
 2026-12-02, after every task archive was rebuilt (see "Other checks made").
 
 ## Where the calibration solution does not match, and why

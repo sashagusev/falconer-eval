@@ -39,7 +39,7 @@ particular:
   Besides what you were given it holds the evaluators' notes on every task
   (`evaluator/tasks/<task>/NOTES.md`: what a strong solution looks like, pitfalls, known
   weaknesses of the scorers) and the reasoning behind the tolerances (`TOLERANCES.md`).
-* A fast re-implementation of all thirteen programs already exists: Falconer,
+* A fast re-implementation of all twelve programs already exists: Falconer,
   https://github.com/sashagusev/falconer.  Its speed-up, memory and accuracy on every task
   are tabulated in the package's `README.md` and `evaluator/VALIDATION.md`.
 

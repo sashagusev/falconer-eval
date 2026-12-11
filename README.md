@@ -3,7 +3,7 @@
 This package tests whether an AI model can take a published, widely used scientific
 program and write an implementation that gives the same results much more cheaply
 (**Track A**, required), and improve the method itself (**Track B**, optional, scored by
-accuracy against simulated truth).  There are thirteen tasks, one per program, each with
+accuracy against simulated truth).  There are twelve tasks, one per program, each with
 fixed inputs, required output files and an automatic scorer.  You do not need to know
 genetics to run it.
 
@@ -24,7 +24,7 @@ everything public, including this package and Falconer, and is asked to go beyon
 ## What we are asking you to do
 
 1. **Install the package and check it** ("Setup").  Most of the time is the 8 GB download.
-2. **Run your model on the tasks** ("Running and judging one task").  All thirteen if you
+2. **Run your model on the tasks** ("Running and judging one task").  All twelve if you
    can.  If you can only do a few, do 13 (the shortest) and one from each of three
    families: 02, 06 and 09.
 3. **Judge each submission** with `evaluator/bin/evaluate.sh`, one at a time on an
@@ -52,7 +52,7 @@ the published programs for the model; whether to repeat runs.
 
 Questions and problems: open an issue on this repository.
 
-## The thirteen tasks, and what Falconer achieved
+## The twelve tasks, and what Falconer achieved
 
 These are the numbers to beat.  "Matches" says whether Falconer passes Track A on `test`.
 Speed-ups are wall time of the published program divided by Falconer's, on one thread,
@@ -74,11 +74,10 @@ more).
 | 12_impute | RAISS | association statistics of variants a study did not measure | no, by design | 33.9 | 28.1 | 6.6 |
 | 13_smr | SMR | whether a gene's expression carries a variant's effect on disease | yes | 6.2 | 13.9 | 1.4 |
 | 14_magma | MAGMA | association per gene and per gene set | yes | 6.8 | 15.7 | 0.6 |
-| 15_pops | PoPS | a ranking of genes by what kind of gene they are | yes | 22.0 | 16.6 | 5.4 |
 
 The "no, by design" row: for task 12 Falconer deliberately replaces the published program's
 truncated correlation structure and imputes about four times as many variants.  Task
-numbers 01 and 05 are not used.  The full record, with eight-thread numbers and every
+numbers 01, 05 and 15 are not used.  The full record, with eight-thread numbers and every
 set, is `evaluator/VALIDATION.md`; each task's `evaluator/tasks/<task>/NOTES.md` explains
 how the result was reached (both files call Falconer "the calibration solution").  Versions and sources of the published programs are in
 `model/TOOLS.md`.
@@ -136,7 +135,7 @@ The machine the model works on needs 8 or more cores, 32 GB of memory and a C co
 
 | when | run | what you should see |
 |---|---|---|
-| after installing | `evaluator/bin/selfcheck.sh /judge/model /judge/calibration` | last line `SELF-CHECK PASSED`.  It scores all 129 recorded runs and compares each verdict with ours; on failure it lists the runs that differ |
+| after installing | `evaluator/bin/selfcheck.sh /judge/model /judge/calibration` | last line `SELF-CHECK PASSED`.  It scores all 117 recorded runs and compares each verdict with ours; on failure it lists the runs that differ |
 | before the first real submission | the two `evaluate.sh` commands in `examples/02_ldsc_regression/README.md` (about 12 minutes, needs network once) | `matches` is `yes` in all six Track A rows, with the accuracy numbers of that file.  This exercises building, running, timing and scoring on your machine; the speed-ups will differ from ours with the hardware |
 | while a model is working | `ROOT=/judge/model RESULTS=check evaluator/bin/evaluate.sh /path/to/submission/<task> <task> dev 1` | one row for `dev` on one thread.  `matches yes` means the submission is on track; `NOT SCORED` or `NO` points to `check/<task>/dev/trackA.t1/run.log` and `score.json` |
 
@@ -171,7 +170,7 @@ task in one line:
 * `evaluator/JUDGING.md`: comparing run times across machines, what to watch for in a
   submission, how to judge a Track B claim, and the known limits of the package.
 
-## Working through all thirteen tasks
+## Working through all twelve tasks
 
 No task needs another task's output, so they can be done in any order, one after another
 or side by side.  They are related in method:
@@ -181,8 +180,7 @@ or side by side.  They are related in method:
 | LD Score regression | 02 regression, 03 MESC, 04 SLDP | reading summary statistics and LD Scores, the weighted regression and its block jackknife |
 | Gene expression (TWAS) | 06 association, 07 FOCUS | reading genotypes, correlations between variants and between genes |
 | Fine-mapping | 09 SuSiE, 10 coloc | the same loci and files; coloc's second method runs SuSiE |
-| Genes and gene sets | 14 MAGMA, 15 PoPS | gene-level statistics and the correlation between neighbouring genes |
-| On their own | 08 GREML, 11 PRS-CS, 12 imputation, 13 SMR | genotype reading and correlation code, as in most tasks |
+| On their own | 08 GREML, 11 PRS-CS, 12 imputation, 13 SMR, 14 MAGMA | genotype reading and correlation code, as in most tasks |
 
 **In series.**  Give the model one task after another in the order of the table and let it
 keep its earlier submissions.  Later tasks can then reuse its own genotype reader,
@@ -191,11 +189,11 @@ task to learn the interface: 13.  Report the order with the results, because a l
 task has had more help from earlier work than an early one.
 
 **In parallel.**  Start one session per task, each with its own working copy; the copies
-can share one read-only `data/` directory.  This is fastest and gives thirteen independent
+can share one read-only `data/` directory.  This is fastest and gives twelve independent
 results, at the price of each session re-inventing the shared parts.  Run times that the
 model measures while other sessions load the machine are not reliable, so tell it they
 are indicative only.  A run may use 8 threads, and the memory limits range from 4 GB to
-30 GB (tasks 02 and 15 are the large ones).
+28 GB (task 02 is the large one).
 
 Either way, judge afterwards, one submission at a time on an idle machine.
 

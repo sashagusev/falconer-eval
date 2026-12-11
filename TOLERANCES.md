@@ -27,7 +27,7 @@ comparing roughly a million output cells against the originals.
 | cause | what it looks like | rule that worked | seen in practice |
 |---|---|---|---|
 | **Rounding of printed numbers.** The published program prints 4-6 significant digits. | a cell differs by one in its last printed digit, a handful of cells per hundred thousand | equal as strings, or within **one unit of the last printed digit** of the published value; no relative tolerance | TWAS association: 11 of 161,637 cells one unit apart, none further; LD Scores and LDSC regression logs: identical as printed |
-| **Order of floating-point operations** (different summation order, another linear-algebra library, eigendecomposition instead of SVD). | relative differences of 1e-12 to 1e-8 everywhere, no pattern | relative **1e-6** (1e-9 where the output is a plain sum), with an absolute floor for values near zero | PoPS scores 2e-9; colocalization posteriors 7e-9; partitioned heritability 2e-8; a marginal r2 near zero needed the absolute floor |
+| **Order of floating-point operations** (different summation order, another linear-algebra library, eigendecomposition instead of SVD). | relative differences of 1e-12 to 1e-8 everywhere, no pattern | relative **1e-6** (1e-9 where the output is a plain sum), with an absolute floor for values near zero | colocalization posteriors 7e-9; partitioned heritability 2e-8; a marginal r2 near zero needed the absolute floor |
 | **Single-precision arithmetic inside the published program.** | agreement to 5-7 digits only, however carefully the new code is written | relative **1e-5**, or absolute **1e-4** for correlations | MAGMA gene-gene correlations: largest difference 1e-5; SMR: 5e-7 |
 | **Iterative solvers and searches** that stop at a threshold (likelihood maximisation, variational fits, root searches). | both stop near the same optimum at slightly different points | a tolerance tied to the solver's stopping rule, 100 to 1,000 times it | fine-mapping probabilities (optimiser tolerance 1.5e-8): largest difference 1.4e-8 against a rule of 1e-5; SMR's HEIDI p-value (root search stopping at 1e-8): 4e-6 relative against 1e-4 |
 | **Randomised approximations inside the published program** (traces or likelihoods estimated from random probes). | the published estimate itself is noisy; an exact computation differs from it by a fraction of its standard error | estimates within a **fraction of the published standard error** (we used one half), standard errors within 10%, the objective value within a stated absolute amount | variance components (MPH estimates traces from 100 random probes): 0.14 standard errors on the many-trait set, 0.27 at most elsewhere |
@@ -136,13 +136,10 @@ authoritative implementation.
 | 14 | gene-gene correlations | absolute 1e-4 per gene pair, same pairs | single-precision accumulation; the published gene order is not stable between runs | 1e-5 |
 | 14 | gene-set results end to end | effect sizes within relative 1% plus 0.01; log10 p within 0.02; **required only for traits with no published gene p < 1e-8 (rule added after results)** | inherit the gene Z-scores, hence the published tail errors | passes where required (9 traits); 7 of the other 21 also agree |
 | 14 | gene-set results from the published program's own gene file (optional) | relative 1e-4 plus 1e-7 | 5 printed digits | identical |
-| 15 | marginal feature statistics; which features are selected | relative 1e-6 (p-values 1e-5, r2 with absolute floor 1e-9); selection equal | summation order | 6e-10; selection identical |
-| 15 | ridge penalty, fit score, coefficients | penalty relative 1e-9; coefficients relative 1e-5 plus 1e-7 of the largest; same features | Gram-matrix solve vs SVD | penalties identical; coefficients 1e-9 |
-| 15 | gene scores and flags | relative 1e-5 plus 1e-7 of their SD; flags equal | summation order | 2e-9; flags identical |
 
 Tasks: 02 LDSC regression, 03 MESC, 04 SLDP, 06 TWAS association,
 07 FOCUS, 08 variance components (GREML), 09 SuSiE, 10 coloc, 11 PRS-CS, 12 summary-statistics
-imputation, 13 SMR / HEIDI, 14 MAGMA, 15 PoPS.
+imputation, 13 SMR / HEIDI, 14 MAGMA.
 
 ## Scorer weaknesses found while preparing this package
 
@@ -166,4 +163,3 @@ Not changed; check by hand:
   iteration file.
 * **14**: ZSTAT is reported, not gated; the 0.1% budget is taken over all gene p-values of a
   set.
-* **15**: coefficients are matched by feature name, so their order is not checked.

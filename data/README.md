@@ -75,12 +75,13 @@ SMR are distributed as binaries by their authors).
 The calibration solution's runs on the held-out sets are in the `hidden` bundle (their paths
 contain the set name); `selfcheck.sh` looks in both places.
 
-## Tasks 01 and 05
+## Tasks 01, 05 and 15
 
-The bundles were built when the package had fifteen tasks.  The task archives of the two
-tasks that were dropped (`tasks_01_ldscore*`, `tasks_05_twas_weights*`) are still in the
-bucket and are unpacked by `fetch.sh`; nothing uses them, and `selfcheck.sh` skips them.
-Their input data share archives with tasks 02 and 06 and stay.
+The bundles were built when the package had fifteen tasks.  The archives of the three
+tasks that were dropped (`tasks_01_ldscore*`, `tasks_05_twas_weights*`, `tasks_15_pops*` and
+`data_pops*`) are still in the bucket and are unpacked by `fetch.sh`; nothing uses them,
+and `selfcheck.sh` skips them.  The input data of tasks 01 and 05 share archives with tasks
+02 and 06 and stay.
 
 ## Status
 

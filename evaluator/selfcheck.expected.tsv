@@ -116,15 +116,3 @@ task	set	run	matches
 14_magma	test	reference	yes
 14_magma	test	ours.t1	yes
 14_magma	test	ours.t8	yes
-15_pops	dev	reference	yes
-15_pops	dev	ours.t1	yes
-15_pops	dev	ours.t8	yes
-15_pops	dev_loco22	reference	yes
-15_pops	dev_loco22	ours.t1	yes
-15_pops	dev_loco22	ours.t8	yes
-15_pops	multi	reference	yes
-15_pops	multi	ours.t1	yes
-15_pops	multi	ours.t8	yes
-15_pops	test	reference	yes
-15_pops	test	ours.t1	yes
-15_pops	test	ours.t8	yes

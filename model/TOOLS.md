@@ -21,7 +21,6 @@ machine-specific ones in `env/site.sh`).
 | 12 | RAISS 4.0.1 (commit baa02304) | https://gitlab.pasteur.fr/statistical-genetics/raiss | Python 3.12; numpy, scipy, pandas, joblib; calls PLINK 1.9 |
 | 13 | SMR 1.3.1 | https://yanglab.westlake.edu.cn/software/smr/ ; source https://github.com/jianyangqt/smr | static Linux binary |
 | 14 | MAGMA v1.10 | https://cncr.nl/research/magma/ (binary, source archive, gene locations NCBI37.3) | static Linux binary |
-| 15 | PoPS v0.2 (commit 76eb86c) | https://github.com/FinucaneLab/pops | Python 3.12; numpy 2.3, scipy 1.16, pandas 2.3, scikit-learn 1.9 (its 2021 version pins no longer install) |
 
 PLINK 1.9: https://www.cog-genomics.org/plink/ .
 
