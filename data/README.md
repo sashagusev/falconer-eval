@@ -77,9 +77,9 @@ contain the set name); `selfcheck.sh` looks in both places.
 
 ## Papers
 
-`<location>/papers/` holds copies of nine of the tasks' reference papers (authors'
-manuscripts from PubMed Central: full text, and PDF and supplement where offered) for the
-people running this evaluation.  It is not one of the bundles and `fetch.sh` does not
+`<location>/papers/` holds copies of twelve of the tasks' reference papers (PDF, full text,
+and supplements where PubMed Central's download service offers them) for the people running
+this evaluation.  It is not one of the bundles and `fetch.sh` does not
 download it; `model/papers/README.md` links each file.
 
 ## Tasks 01, 05 and 15
