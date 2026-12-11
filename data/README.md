@@ -75,6 +75,13 @@ SMR are distributed as binaries by their authors).
 The calibration solution's runs on the held-out sets are in the `hidden` bundle (their paths
 contain the set name); `selfcheck.sh` looks in both places.
 
+## Papers
+
+`<location>/papers/` holds copies of nine of the tasks' reference papers (authors'
+manuscripts from PubMed Central: full text, and PDF and supplement where offered) for the
+people running this evaluation.  It is not one of the bundles and `fetch.sh` does not
+download it; `model/papers/README.md` links each file.
+
 ## Tasks 01, 05 and 15
 
 The bundles were built when the package had fifteen tasks.  The archives of the three
