@@ -1,4 +1,4 @@
-# Site configuration of the TWAS tasks (05_twas_weights, 06_twas_assoc, 07_focus).
+# Site configuration of the TWAS tasks (06_twas_assoc, 07_focus).
 # Source after env/cluster.sh.  Published tools:
 #   FUSION (gusevlab/fusion_twas; scripts copied to $EVAL/tools/fusion_twas) under R 4.5.1 with
 #     optparse, here, glmnet 5.2 ($FM/envs/Rlib); it calls PLINK 1.90b7.11, FUSION's

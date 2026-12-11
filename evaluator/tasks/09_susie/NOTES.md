@@ -114,7 +114,7 @@ gain; see `accuracy.by_group`.
   step of `eval/setup/stage_finemap.sh` of the Falconer repository in one script without
   the Falconer R package.  The model's copy adds a constant to the seed (`SEED_SHIFT`,
   1000003), so that an ordinary seed cannot repeat a shipped or held-out locus.  This
-  matters because the panel of chromosome 16 is in the public bundle (task 01 needs it) and
+  matters because the panel of chromosome 16 is in the public bundle (with the LD Score reference data) and
   the `insample` loci of `test` were made from it.  To regenerate shipped loci give the
   original seed minus the shift; checked for all of `dev` (68 files identical, data and
   truth of both tasks):

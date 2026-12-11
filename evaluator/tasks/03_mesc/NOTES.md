@@ -10,11 +10,11 @@ times, its GCTA binary once); step 2 is an LD Score regression with extra column
 
 * **Step 1 in memory, no processes, no files.**  The existing solution does not emulate
   PLINK and GCTA digit for digit.  It uses one REML and one LASSO engine (shared with its
-  TWAS weights tool, task 05): the cis kinship matrix is eigen-decomposed once per gene,
+  TWAS weights tool): the cis kinship matrix is eigen-decomposed once per gene,
   after which the REML likelihood is a one-dimensional function that is cheap to evaluate;
   the LASSO is coordinate descent in C at the penalty PLINK would derive, with seeded
   random draws so that runs are reproducible.  The expression scores are then LD Scores
-  with the squared, rescaled weights as annotations (the task 01 kernel).
+  with the squared, rescaled weights as annotations (its LD Score kernel).
 * **Step 2 reproduces `--h2med` exactly** (same normal equations, jackknife from per-block
   cross-products).
 * **It is a Track A solution for step 2 only.**  For step 1 it agrees statistically
@@ -25,7 +25,7 @@ times, its GCTA binary once); step 2 is an LD Score regression with extra column
   Scores and expression scores each time.  On `multi` the existing solution is **slower**
   than MESC on one thread (0.91x) and only wins by running eight single-threaded traits at
   a time.  A submission that reads the reference files once for 200 traits should beat it
-  easily: this is the one place in tasks 01-07 where the calibration point is weak.
+  easily: this is the one place in tasks 02-07 where the calibration point is weak.
 
 ## Calibration results
 

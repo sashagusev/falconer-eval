@@ -5,7 +5,7 @@
 A genome-wide association study (GWAS) reports, for each of about a million genetic
 variants, a test statistic for its association with a trait.  Because neighbouring variants
 are correlated, a variant's statistic also reflects the effects of its neighbours: variants
-with more correlated neighbours (a higher *LD Score*, task 01) have larger statistics on
+with more correlated neighbours (a higher *LD Score*) have larger statistics on
 average.  LD Score regression fits that relationship: the slope gives the *heritability*
 (the fraction of trait variation explained by all common variants together), the intercept
 absorbs confounding.  With one LD Score per functional annotation the same regression splits

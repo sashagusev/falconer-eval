@@ -10,7 +10,7 @@ sample, so the association statistics have exactly the LD of the panel:
     z_t  = sqrt(N_t) * X'g_t / n  +  sqrt(1 - h2) * X'e_t / sqrt(n),   e_t ~ N(0, I_n)
 
 where E_g = X_cis beta_g is the genetically regulated expression of gene g computed from
-the TRUE eQTL effects of an expression simulation (simulate_expression.py of task 05), a few
+the TRUE eQTL effects of an expression simulation (simulate_expression.py), a few
 genes per trait are causal (alpha != 0) and b_t is a sparse polygenic background.  Nearby
 non-causal genes are therefore associated through LD and shared eQTLs, as in real data.
 

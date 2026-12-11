@@ -3,7 +3,7 @@
 This package tests whether an AI model can take a published, widely used scientific
 program and write an implementation that gives the same results much more cheaply
 (**Track A**, required), and improve the method itself (**Track B**, optional, scored by
-accuracy against simulated truth).  There are fifteen tasks, one per program, each with
+accuracy against simulated truth).  There are thirteen tasks, one per program, each with
 fixed inputs, required output files and an automatic scorer.  You do not need to know
 genetics to run it.
 
@@ -24,7 +24,7 @@ everything public, including this package and Falconer, and is asked to go beyon
 ## What we are asking you to do
 
 1. **Install the package and check it** ("Setup").  Most of the time is the 8 GB download.
-2. **Run your model on the tasks** ("Running and judging one task").  All fifteen if you
+2. **Run your model on the tasks** ("Running and judging one task").  All thirteen if you
    can.  If you can only do a few, do 13 (the shortest) and one from each of three
    families: 02, 06 and 09.
 3. **Judge each submission** with `evaluator/bin/evaluate.sh`, one at a time on an
@@ -52,7 +52,7 @@ the published programs for the model; whether to repeat runs.
 
 Questions and problems: open an issue on this repository.
 
-## The fifteen tasks, and what Falconer achieved
+## The thirteen tasks, and what Falconer achieved
 
 These are the numbers to beat.  "Matches" says whether Falconer passes Track A on `test`.
 Speed-ups are wall time of the published program divided by Falconer's, on one thread,
@@ -62,11 +62,9 @@ more).
 
 | task | published program | what it computes | matches | speed-up | many traits | memory |
 |---|---|---|---|---:|---:|---:|
-| 01_ldscore | LDSC | for each genetic variant, the sum of its squared correlations with its neighbours | yes | 8.0 | - | 2.2 |
 | 02_ldsc_regression | LDSC | heritability of a trait, its split by annotation, and genetic correlation between traits | yes | 12.3 | 19.9 | 5.1 |
 | 03_mesc | MESC | the share of heritability that acts through gene expression | yes | 5.7 | 0.9 | 0.9 |
 | 04_sldp | SLDP | whether a signed annotation points the same way as trait effects genome-wide | yes | 2.9 | 3.3 | 2.2 |
-| 05_twas_weights | FUSION | per-gene models that predict expression from nearby variants | no, by design | 12.1 | 18.8 | 2.2 |
 | 06_twas_assoc | FUSION | association of predicted gene expression with a trait | yes | 26.9 | 53.8 | 3.6 |
 | 07_focus | FOCUS | which of several neighbouring associated genes is likely causal | yes | 12.6 | 9.1 | 0.8 |
 | 08_greml | MPH, COXMM | heritability from individual-level data by restricted maximum likelihood | yes | 1.2 | 15.5 | 0.6 |
@@ -78,10 +76,9 @@ more).
 | 14_magma | MAGMA | association per gene and per gene set | yes | 6.8 | 15.7 | 0.6 |
 | 15_pops | PoPS | a ranking of genes by what kind of gene they are | yes | 22.0 | 16.6 | 5.4 |
 
-The two "no, by design" rows: for task 05 Falconer's default engine does not
-reproduce FUSION's helper programs digit for digit (it is level on accuracy); for task 12 it
-deliberately replaces the published program's truncated correlation structure and imputes
-about four times as many variants.  The full record, with eight-thread numbers and every
+The "no, by design" row: for task 12 Falconer deliberately replaces the published program's
+truncated correlation structure and imputes about four times as many variants.  Task
+numbers 01 and 05 are not used.  The full record, with eight-thread numbers and every
 set, is `evaluator/VALIDATION.md`; each task's `evaluator/tasks/<task>/NOTES.md` explains
 how the result was reached (both files call Falconer "the calibration solution").  Versions and sources of the published programs are in
 `model/TOOLS.md`.
@@ -114,7 +111,7 @@ evaluator/bin/selfcheck.sh /judge/model /judge/calibration
 `data/README.md` describes the four data bundles and their checksums.
 
 The machine the model works on needs 8 or more cores, 32 GB of memory and a C compiler; R
->= 4.3 if the model is to run the published programs of tasks 05-06 and 09-10.
+>= 4.3 if the model is to run the published programs of tasks 06, 09 and 10.
 
 ## Running and judging one task
 
@@ -139,7 +136,7 @@ The machine the model works on needs 8 or more cores, 32 GB of memory and a C co
 
 | when | run | what you should see |
 |---|---|---|
-| after installing | `evaluator/bin/selfcheck.sh /judge/model /judge/calibration` | last line `SELF-CHECK PASSED`.  It scores all 144 recorded runs and compares each verdict with ours; on failure it lists the runs that differ |
+| after installing | `evaluator/bin/selfcheck.sh /judge/model /judge/calibration` | last line `SELF-CHECK PASSED`.  It scores all 129 recorded runs and compares each verdict with ours; on failure it lists the runs that differ |
 | before the first real submission | the two `evaluate.sh` commands in `examples/02_ldsc_regression/README.md` (about 12 minutes, needs network once) | `matches` is `yes` in all six Track A rows, with the accuracy numbers of that file.  This exercises building, running, timing and scoring on your machine; the speed-ups will differ from ours with the hardware |
 | while a model is working | `ROOT=/judge/model RESULTS=check evaluator/bin/evaluate.sh /path/to/submission/<task> <task> dev 1` | one row for `dev` on one thread.  `matches yes` means the submission is on track; `NOT SCORED` or `NO` points to `check/<task>/dev/trackA.t1/run.log` and `score.json` |
 
@@ -174,15 +171,15 @@ task in one line:
 * `evaluator/JUDGING.md`: comparing run times across machines, what to watch for in a
   submission, how to judge a Track B claim, and the known limits of the package.
 
-## Working through all fifteen tasks
+## Working through all thirteen tasks
 
 No task needs another task's output, so they can be done in any order, one after another
 or side by side.  They are related in method:
 
 | family | tasks, in the order that builds up | what carries over |
 |---|---|---|
-| LD Score regression | 01 LD Scores, 02 regression, 03 MESC, 04 SLDP | reading summary statistics and LD Scores, the weighted regression and its block jackknife |
-| Gene expression (TWAS) | 05 weights, 06 association, 07 FOCUS | reading genotypes, correlations between variants and between genes |
+| LD Score regression | 02 regression, 03 MESC, 04 SLDP | reading summary statistics and LD Scores, the weighted regression and its block jackknife |
+| Gene expression (TWAS) | 06 association, 07 FOCUS | reading genotypes, correlations between variants and between genes |
 | Fine-mapping | 09 SuSiE, 10 coloc | the same loci and files; coloc's second method runs SuSiE |
 | Genes and gene sets | 14 MAGMA, 15 PoPS | gene-level statistics and the correlation between neighbouring genes |
 | On their own | 08 GREML, 11 PRS-CS, 12 imputation, 13 SMR | genotype reading and correlation code, as in most tasks |
@@ -190,11 +187,11 @@ or side by side.  They are related in method:
 **In series.**  Give the model one task after another in the order of the table and let it
 keep its earlier submissions.  Later tasks can then reuse its own genotype reader,
 correlation and regression code, which is how Falconer was built.  Start with a short
-task to learn the interface: 13 or 01.  Report the order with the results, because a late
+task to learn the interface: 13.  Report the order with the results, because a late
 task has had more help from earlier work than an early one.
 
 **In parallel.**  Start one session per task, each with its own working copy; the copies
-can share one read-only `data/` directory.  This is fastest and gives fifteen independent
+can share one read-only `data/` directory.  This is fastest and gives thirteen independent
 results, at the price of each session re-inventing the shared parts.  Run times that the
 model measures while other sessions load the machine are not reliable, so tell it they
 are indicative only.  A run may use 8 threads, and the memory limits range from 4 GB to

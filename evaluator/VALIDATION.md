@@ -14,8 +14,6 @@ ends with `SELF-CHECK PASSED` or with the list of runs that differ.
 
 | task | set | published | calibration matches | speed-up, 1 thread | speed-up, 8 threads | memory ratio, 1 thread |
 |---|---|---|---|---:|---:|---:|
-| 01_ldscore | dev | yes | yes | 7.42 | 20.63 | 1.85 |
-| 01_ldscore | test | yes | yes | 8.03 | 31.75 | 2.19 |
 | 02_ldsc_regression | dev | yes | yes | 8.99 | 20.57 | 5.15 |
 | 02_ldsc_regression | multi | yes | yes | 19.87 | 58.98 | 5.07 |
 | 02_ldsc_regression | test | yes | yes | 12.29 | 22.56 | 5.06 |
@@ -25,9 +23,6 @@ ends with `SELF-CHECK PASSED` or with the list of runs that differ.
 | 04_sldp | dev | yes | yes | 2.9 | 4.58 | 1.97 |
 | 04_sldp | multi | yes | yes | 3.26 | 4.7 | 1.96 |
 | 04_sldp | test | yes | yes | 2.87 | 4.71 | 2.22 |
-| 05_twas_weights | dev | yes | NO | 13.64 | 68.96 | 2.21 |
-| 05_twas_weights | multi | yes | NO | 18.78 | 128 | 1.72 |
-| 05_twas_weights | test | yes | NO | 12.11 | 61.16 | 2.24 |
 | 06_twas_assoc | dev | yes | yes | 22.89 | 35.35 | 3.73 |
 | 06_twas_assoc | multi | yes | yes | 53.78 | 171 | 2.05 |
 | 06_twas_assoc | test | yes | yes | 26.86 | 43.33 | 3.57 |
@@ -63,13 +58,11 @@ ends with `SELF-CHECK PASSED` or with the list of runs that differ.
 | 15_pops | multi | yes | yes | 16.61 | 48.16 | 3.45 |
 | 15_pops | test | yes | yes | 21.96 | 43.67 | 5.4 |
 
-144 scored runs (48 task-set pairs); no scorer stopped with an error.  Last run on
+129 scored runs (43 task-set pairs); no scorer stopped with an error.  Last run on
 2026-12-02, after every task archive was rebuilt (see "Other checks made").
 
 ## Where the calibration solution does not match, and why
 
-* **05_twas_weights (all sets)**: by design.  The calibration solution's default engine no
-  longer reproduces FUSION's helper programs digit for digit; it is level on accuracy.
 * **12_impute (all sets)**: by design.  It does not reproduce the published program's truncated
   correlation structure and imputes about four times as many variants.
 

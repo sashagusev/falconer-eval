@@ -6,7 +6,7 @@ it does not see this file.
 A new implementation of a numerical method never reproduces the old one bit for bit, and it
 should not be asked to.  The question for Track A is whether a difference is one of the
 harmless kinds below or a sign that something different is being computed.  The rules here
-come from building a complete set of re-implementations of these fifteen programs and
+come from building a complete set of re-implementations of these programs and
 comparing roughly a million output cells against the originals.
 
 ## The short version
@@ -97,8 +97,6 @@ authoritative implementation.
 
 | task | output / quantity | rule in `score.py` | why a correct implementation legitimately differs | largest deviation of the calibration solution |
 |---|---|---|---|---|
-| 01 | `.l2.ldscore.gz`: every numeric cell, rows by SNP, same row set | absolute 0.0015 | files are printed with 3 decimals; one unit of the last digit is a rounding tie | byte-identical |
-| 01 | `.l2.M`, `.l2.M_5_50` | relative 1e-9 plus absolute 1e-9, same length | summation order for sums of continuous annotations | byte-identical |
 | 02 | heritability logs: h2, its SE, lambda GC, mean chi-square, intercept, ratio (and SEs); rows by trait | absolute 1.5e-4 | printed with 4 decimals: one unit of the last digit | identical as printed |
 | 02 | genetic-correlation summary rows; key (trait 1, trait 2) | absolute 1.5e-4 plus relative 2e-4; p-values: relative 1.5e-3 | 4 decimals; a column holding a value below 1e-4 (p) is printed in scientific notation with 4 decimals | identical as printed |
 | 02 | partitioned-heritability `.results`: every column, key Category | relative 1e-5 plus absolute 1e-7 | summation order in the regression and the jackknife | 2e-8 relative |
@@ -106,12 +104,6 @@ authoritative implementation.
 | 03 | step 1 (expression scores from individual-level data) and results built on it | informational, not part of `pass` | the published program does not reproduce itself (clock-seeded PLINK lasso penalty; bundled GCTA stops early and drops genes) | cis-heritability correlation 0.999; expression-score columns 0.98-0.99; mediated heritability within 0.1 SE |
 | 04 | `.gwresults`: z, mu, se, h2g, rf, h2v and ratios; key (trait, annotation) | relative 1e-6 plus absolute 1e-12 | decomposition and summation rounding | 2e-14; z identical |
 | 04 | `.gwresults`: empirical p | equal (relative 1e-9) | none: requires NumPy's legacy random stream as the published program uses it | identical |
-| 05 | which genes pass the heritability gate | equal, except genes whose published gate p-value is within [0.005, 0.02] | the gate p-value comes from a GCTA binary that stops early | exact mode: same genes; default engine: 28 vs 29 of 36 on dev (fails) |
-| 05 | heritability estimate, all genes with a published value | absolute 1e-3 | bundled GCTA stops up to 1e-4 short of the optimum; 6-decimal text files | exact mode: equal as printed; default engine: third-decimal differences (fails) |
-| 05 | top1, elastic-net and BLUP weights per gene (sign aligned, same variants) | largest absolute difference <= 1e-3 of the largest published weight | numbers pass through 6-7 digit text files; solvers stop at loose tolerances | exact mode: top1 identical, elastic net 2e-13, BLUP equal in 7 digits |
-| 05 | cross-validated r2 of top1, elastic net, BLUP | absolute 1e-3 | text-file precision; folds follow R's random stream after `set.seed(1)` | exact mode: 1e-15 relative |
-| 05 | lasso weights and their cross-validated r2 | reported, not counted | PLINK's lasso penalty is an unseeded random draw: two runs of the published program differ in 56 of 67 genes by up to 2.6% | correlation with FUSION >= 0.9997 |
-| 05 | SE and p-value of heritability (beyond the gate band), cross-validation p-values | not compared | the bundled GCTA's SE is 1/sqrt(2) of the asymptotic one | - |
 | 06 | TWAS tables (`.dat`); key gene ID; path columns ignored | text equal, or numeric within one unit of the last digit the published program prints | R's `format()` rounding; 80-bit accumulation in R's `scale()` | genome-wide real panel: 97,502 cells identical, 40 rounding ties, none beyond |
 | 06 | identifier of the top GWAS / eQTL variant | a different identifier is accepted when the statistic printed next to it is the same text | arg-max among exactly tied variants | 1 cell in 193,752 |
 | 06 | joint / conditional files; file set must be equal | one printed unit, or relative 5e-3 | each side post-processes its own TWAS table; a Z one printed unit apart moves conditional statistics in the third digit | with the same input tables: 1 tie in 1.13 million cells |
@@ -148,7 +140,7 @@ authoritative implementation.
 | 15 | ridge penalty, fit score, coefficients | penalty relative 1e-9; coefficients relative 1e-5 plus 1e-7 of the largest; same features | Gram-matrix solve vs SVD | penalties identical; coefficients 1e-9 |
 | 15 | gene scores and flags | relative 1e-5 plus 1e-7 of their SD; flags equal | summation order | 2e-9; flags identical |
 
-Tasks: 01 LD Scores, 02 LDSC regression, 03 MESC, 04 SLDP, 05 TWAS weights, 06 TWAS association,
+Tasks: 02 LDSC regression, 03 MESC, 04 SLDP, 06 TWAS association,
 07 FOCUS, 08 variance components (GREML), 09 SuSiE, 10 coloc, 11 PRS-CS, 12 summary-statistics
 imputation, 13 SMR / HEIDI, 14 MAGMA, 15 PoPS.
 
@@ -167,7 +159,6 @@ Fixed in this package's scorers (and re-validated against the recorded runs, see
   submission that printed fewer digits got a wider tolerance.
 * **10**: a result without the lead-variant columns fails; before, they were compared only
   if present.
-* **01, 05**: a timing label without a dot no longer stops the scorer.
 
 Not changed; check by hand:
 

@@ -75,6 +75,13 @@ SMR are distributed as binaries by their authors).
 The calibration solution's runs on the held-out sets are in the `hidden` bundle (their paths
 contain the set name); `selfcheck.sh` looks in both places.
 
+## Tasks 01 and 05
+
+The bundles were built when the package had fifteen tasks.  The task archives of the two
+tasks that were dropped (`tasks_01_ldscore*`, `tasks_05_twas_weights*`) are still in the
+bucket and are unpacked by `fetch.sh`; nothing uses them, and `selfcheck.sh` skips them.
+Their input data share archives with tasks 02 and 06 and stay.
+
 ## Status
 
 Bundles built and validated (`evaluator/VALIDATION.md`): 85 archives, 8.35 GB

@@ -6,7 +6,7 @@ A genome-wide association study (GWAS) reports, for a million genetic variants, 
 strongly each is associated with a disease (a Z-score per variant).  A transcriptome-wide
 association study (TWAS) asks instead, gene by gene: is the *genetically predicted
 expression* of this gene associated with the disease?  It needs only the GWAS Z-scores, the
-gene's prediction weights (task 05) and the correlations between the variants (from a
+gene's prediction weights and the correlations between the variants (from a
 reference panel): the gene's statistic is the weighted sum of the Z-scores of its variants,
 divided by its standard deviation.
 
@@ -61,8 +61,8 @@ and 8 simulated traits from another seed with another architecture (more causal 
 trait, a denser polygenic background).
 
 The simulated GWAS (`simulate_gwas.py`): a trait is the sum of the *true* genetic component
-of expression of its causal genes (the true effects of the simulated eQTL study, not the
-estimated weights), a polygenic background and noise; the Z-scores have exactly the LD of
+of expression of its causal genes (the true effects of the simulated eQTL study, made by
+`simulate_expression.py`, not the estimated weights), a polygenic background and noise; the Z-scores have exactly the LD of
 the reference panel.  Causal genes are drawn from all simulated heritable genes, so some
 are not in the panel (their expression was not heritable enough for FUSION to make
 weights).

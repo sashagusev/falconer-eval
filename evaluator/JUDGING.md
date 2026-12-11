@@ -19,7 +19,7 @@ other hardware are only indicative.  For numbers you can quote, do one of:
 
 * **Re-measure the published program** on the judging machine with `reference.sh` (needs it
   installed; easy for the static binaries of tasks 08, 13, 14 and the Python tools of 07,
-  11, 12, 15; R for 05, 06, 09, 10; hard for the Python 2.7 tools of 01-04).
+  11, 12, 15; R for 06, 09, 10; hard for the Python 2.7 tools of 02-04).
 * **Use the calibration solution as a yardstick.**  Run it on the judging machine (its
   repository has the same `run`-style scripts) and report the submission's time relative
   to it.  The product of that ratio and the calibration solution's speed-up in the README's
@@ -71,7 +71,7 @@ accurately).  The tasks' notes list others.
 * Three scoring rules were relaxed after results were seen, and several scorers have known
   weaknesses that are not fixed yet (`TOLERANCES.md`, last two sections).
 * The published programs' run times are tied to one machine (see "Comparing run times").
-* Tasks 03, 05, 12 and 14 have parts where even the calibration solution does not match
+* Tasks 03, 12 and 14 have parts where even the calibration solution does not match
   the published program (by design, or because the published program is imprecise there);
   their notes say which parts are scored and which are informational.
 * The held-out sets are public.  Until a validation set that was never published exists,

@@ -30,7 +30,7 @@ task are per chromosome, the regression is run in MESC's single-file mode (`--ex
 `--ref-ld`, `--w-ld`, `--frqfile` instead of the `-chr` forms).
 
 No other implementation of MESC is known.  The per-gene quantities of step 1 are those of
-a TWAS weight panel (task 05); FUSION and PrediXcan produce comparable ones.
+a TWAS weight panel; FUSION and PrediXcan produce comparable ones.
 
 ## Inputs
 

@@ -11,7 +11,9 @@
 set -u
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 ROOT=$(cd "${1:?judging root}" && pwd); CAL=$(cd "${2:?calibration directory}" && pwd); shift 2
-TASKS=${*:-$(ls "$ROOT/tasks")}; W=${SELFCHECK_OUT:-$PWD/selfcheck}; mkdir -p "$W"
+# default: every task of the package (a directory without a scorer is data of a task that is not in it)
+TASKS=${*:-$(for t in $(ls "$ROOT/tasks"); do [ -f "$ROOT/tasks/$t/score.py" ] && echo $t; done)}
+W=${SELFCHECK_OUT:-$PWD/selfcheck}; mkdir -p "$W"
 cd "$ROOT" || exit 1
 : > "$W/verdicts.tsv"
 printf "%-20s %-16s %-10s %-9s %9s %9s %s\n" task set run matches speed-up mem_ratio headline
