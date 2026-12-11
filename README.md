@@ -219,7 +219,8 @@ repeated.  Judge on a machine without network access if you can.
 
 ```
 README.md        this guide
-model/           what the model is started from: BRIEF.md, TOOLS.md, tasks/<task>/PROMPT.md
+model/           what the model is started from: BRIEF.md, TOOLS.md, tasks/<task>/PROMPT.md,
+                 papers/ (the methods' reference papers)
 evaluator/       for judging: bin/evaluate.sh, JUDGING.md, VALIDATION.md (what the
                  installation check should print), tasks/<task>/NOTES.md (how Falconer
                  solved the task, pitfalls, judging notes)

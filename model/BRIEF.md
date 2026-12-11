@@ -58,6 +58,8 @@ was never published.
 ```
 BRIEF.md            this file
 TOOLS.md            the published programs: versions, where to get them, how they were installed
+papers/             the papers that describe the published methods (README.md lists them all;
+                    the article and supplement are included where the licence allows, linked otherwise)
 bin/timeit.py       wraps a command and records wall time, CPU time and peak memory
 lib/evalcore.py     helpers of the scorers
 env/                shell settings used by the reference.sh scripts
